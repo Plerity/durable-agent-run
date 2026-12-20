@@ -1,0 +1,4714 @@
+{
+ "impls": {
+  "journal": {
+   "none": {
+    "runs": [],
+    "summary": {
+     "correct": 300,
+     "dedupe_hits": 60,
+     "duplicate_effects": 0,
+     "extra_model_calls": 0,
+     "finished": 300,
+     "incarnations_mean": 1.2,
+     "key_conflicts": 0,
+     "kills_by_site": {},
+     "kills_fired": 0,
+     "missing_effects": 0,
+     "model_calls": 1140,
+     "predicted_duplicates": null,
+     "resume_ms_median": null,
+     "resume_ms_p95": null,
+     "resume_samples": 0,
+     "runs": 300,
+     "runs_matching_prediction": null,
+     "runs_with_duplicates": 0,
+     "tokens_respent": 0,
+     "tokens_spent": 433937,
+     "wall_s_median": 0.8613500000000001
+    }
+   },
+   "timed": {
+    "runs": [
+     {
+      "correct": false,
+      "dedupe_hits": 1,
+      "duplicates": 0,
+      "extra_model_calls": 1,
+      "finished": false,
+      "incarnations": 4,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 2,
+        "site": "model.before_call",
+        "timed": true
+       },
+       {
+        "op": 6,
+        "site": "journal.completed",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":8755,\"order_id\":\"O-1104\",\"reason\":\"partial refund\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We refunded 87.55 on order O-1104.\",\"to\":\"cust-49\"}",
+        1
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":8755,\"order_id\":\"O-1104\",\"reason\":\"partial refund\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 5,
+      "parks": 1,
+      "plan": [
+       0.5937603528902028,
+       0.4197209304034744,
+       0.5287813859684972
+      ],
+      "resume_ms": [
+       108.4
+      ],
+      "returncodes": [
+       -9,
+       75,
+       -9,
+       1
+      ],
+      "run_id": "eval-0015",
+      "tokens_respent": 331,
+      "tokens_spent": 1846,
+      "type": "refund_with_approval",
+      "wall_s": 1.4781
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "finished": false,
+      "incarnations": 4,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": 0,
+        "site": "model.stream_done",
+        "timed": true
+       },
+       {
+        "op": 5,
+        "site": "tool.response_received",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order O-1621\\nCustomer cust-25\\nTotal 25570 cents\\nStatus shipped\\n\",\"name\":\"O-1621-summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Summary file O-1621-summary.txt is written.\",\"to\":\"ops\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 4,
+      "parks": 0,
+      "plan": [
+       0.6481251221274258,
+       0.35499968863713305,
+       0.633057968654972
+      ],
+      "resume_ms": [
+       289.8,
+       140.2
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       1
+      ],
+      "run_id": "eval-0089",
+      "tokens_respent": 0,
+      "tokens_spent": 1558,
+      "type": "report_file",
+      "wall_s": 1.944
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "finished": false,
+      "incarnations": 4,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": 1,
+        "site": "tool.response_received",
+        "timed": true
+       },
+       {
+        "op": 4,
+        "site": "journal.completed",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Your order O-2088 is paid. We will write again when that changes.\",\"to\":\"cust-07\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 3,
+      "parks": 0,
+      "plan": [
+       0.22792503670559042,
+       0.7230684580624167,
+       0.39411857810217515
+      ],
+      "resume_ms": [
+       618.0,
+       127.9
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       1
+      ],
+      "run_id": "eval-0156",
+      "tokens_respent": 0,
+      "tokens_spent": 1036,
+      "type": "status_notice",
+      "wall_s": 1.5512
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "finished": false,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": 6,
+        "site": "journal.completed",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order O-2144\\nCustomer cust-42\\nTotal 70470 cents\\nStatus shipped\\n\",\"name\":\"O-2144-summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Summary file O-2144-summary.txt is written.\",\"to\":\"ops\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 4,
+      "parks": 0,
+      "plan": [
+       0.6580473817215154,
+       0.6768500611749038
+      ],
+      "resume_ms": [
+       174.2
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       1
+      ],
+      "run_id": "eval-0164",
+      "tokens_respent": 0,
+      "tokens_spent": 1558,
+      "type": "report_file",
+      "wall_s": 1.5394
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "finished": false,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": 6,
+        "site": "journal.completed",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We opened a ticket about order O-2204 and will reply there.\",\"to\":\"cust-11\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"cust-11 reports a problem; order status is packed.\",\"queue\":\"support\",\"title\":\"Problem with order O-2204\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 4,
+      "parks": 0,
+      "plan": [
+       0.6701175121893237,
+       0.5772924371517849
+      ],
+      "resume_ms": [
+       138.5
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       1
+      ],
+      "run_id": "eval-0173",
+      "tokens_respent": 0,
+      "tokens_spent": 1571,
+      "type": "support_ticket",
+      "wall_s": 1.4877
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 1,
+      "finished": false,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": 6,
+        "site": "journal.completed",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order O-2216\\nCustomer cust-49\\nTotal 27220 cents\\nStatus packed\\n\",\"name\":\"O-2216-summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Summary file O-2216-summary.txt is written.\",\"to\":\"ops\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 5,
+      "parks": 0,
+      "plan": [
+       0.6918106528941054,
+       0.6624338729764775
+      ],
+      "resume_ms": [
+       132.3
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       1
+      ],
+      "run_id": "eval-0174",
+      "tokens_respent": 0,
+      "tokens_spent": 1566,
+      "type": "report_file",
+      "wall_s": 1.5762
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 1,
+      "finished": false,
+      "incarnations": 4,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 0,
+        "site": "model.chunk",
+        "timed": true
+       },
+       {
+        "op": 6,
+        "site": "journal.completed",
+        "timed": true
+       },
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We opened a ticket about order O-2310 and will reply there.\",\"to\":\"cust-02\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"cust-02 reports a problem; order status is packed.\",\"queue\":\"support\",\"title\":\"Problem with order O-2310\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 5,
+      "parks": 0,
+      "plan": [
+       0.7404981819798732,
+       0.6292058497530989,
+       0.12065931990364949
+      ],
+      "resume_ms": [
+       113.4
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       1
+      ],
+      "run_id": "eval-0188",
+      "tokens_respent": 268,
+      "tokens_spent": 1860,
+      "type": "support_ticket",
+      "wall_s": 1.7347
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "finished": false,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": 6,
+        "site": "journal.completed",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Receipt: 317.00 charged for order O-2655. Thank you.\",\"to\":\"cust-24\"}",
+        1
+       ],
+       [
+        "payments",
+        "charge",
+        "{\"account\":\"cust-24\",\"amount_cents\":31700,\"memo\":\"order O-2655\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 4,
+      "parks": 0,
+      "plan": [
+       0.78472977551895,
+       0.7877607922579591,
+       0.5496720748434065
+      ],
+      "resume_ms": [
+       144.4
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       1
+      ],
+      "run_id": "eval-0237",
+      "tokens_respent": 0,
+      "tokens_spent": 1526,
+      "type": "bill_and_receipt",
+      "wall_s": 1.789
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 1,
+      "finished": false,
+      "incarnations": 4,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": 0,
+        "site": "model.stream_done",
+        "timed": true
+       },
+       {
+        "op": 4,
+        "site": "journal.completed",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Your order O-2859 is shipped. We will write again when that changes.\",\"to\":\"cust-17\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 3,
+      "parks": 0,
+      "plan": [
+       0.22120614073429526,
+       0.7360257211821613,
+       0.5635946123695923
+      ],
+      "resume_ms": [
+       689.3,
+       244.3
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       1
+      ],
+      "run_id": "eval-0266",
+      "tokens_respent": 264,
+      "tokens_spent": 1019,
+      "type": "status_notice",
+      "wall_s": 1.7319
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "finished": false,
+      "incarnations": 4,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": 1,
+        "site": "tool.response_received",
+        "timed": true
+       },
+       {
+        "op": 6,
+        "site": "journal.completed",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Receipt: 627.20 charged for order O-3041. Thank you.\",\"to\":\"cust-25\"}",
+        1
+       ],
+       [
+        "payments",
+        "charge",
+        "{\"account\":\"cust-25\",\"amount_cents\":62720,\"memo\":\"order O-3041\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 4,
+      "parks": 0,
+      "plan": [
+       0.3572312777802236,
+       0.6286997857379618,
+       0.6071222378871505
+      ],
+      "resume_ms": [
+       516.5,
+       116.2
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       1
+      ],
+      "run_id": "eval-0292",
+      "tokens_respent": 0,
+      "tokens_spent": 1544,
+      "type": "bill_and_receipt",
+      "wall_s": 1.7973
+     }
+    ],
+    "summary": {
+     "correct": 290,
+     "dedupe_hits": 70,
+     "duplicate_effects": 0,
+     "extra_model_calls": 66,
+     "finished": 290,
+     "incarnations_mean": 2.913,
+     "key_conflicts": 0,
+     "kills_by_site": {
+      "approval.request_journaled": 10,
+      "approval.row_created": 5,
+      "boot": 367,
+      "journal.completed": 52,
+      "model.before_call": 4,
+      "model.chunk": 20,
+      "model.stream_done": 21,
+      "service.after_apply": 2,
+      "service.before_apply": 14,
+      "tool.intent_journaled": 6,
+      "tool.response_received": 13
+     },
+     "kills_fired": 514,
+     "missing_effects": 0,
+     "model_calls": 1186,
+     "predicted_duplicates": null,
+     "resume_ms_median": 245.2,
+     "resume_ms_p95": 703.0,
+     "resume_samples": 392,
+     "runs": 300,
+     "runs_matching_prediction": null,
+     "runs_with_duplicates": 0,
+     "tokens_respent": 14714,
+     "tokens_spent": 441299,
+     "wall_s_median": 1.5946500000000001
+    }
+   }
+  },
+  "naive": {
+   "none": {
+    "runs": [],
+    "summary": {
+     "correct": 300,
+     "dedupe_hits": 0,
+     "duplicate_effects": 0,
+     "extra_model_calls": 0,
+     "finished": 300,
+     "incarnations_mean": 1,
+     "key_conflicts": 0,
+     "kills_by_site": {},
+     "kills_fired": 0,
+     "missing_effects": 0,
+     "model_calls": 1140,
+     "predicted_duplicates": null,
+     "resume_ms_median": null,
+     "resume_ms_p95": null,
+     "resume_samples": 0,
+     "runs": 300,
+     "runs_matching_prediction": null,
+     "runs_with_duplicates": 0,
+     "tokens_respent": 0,
+     "tokens_spent": 433937,
+     "wall_s_median": 0.93005
+    }
+   },
+   "timed": {
+    "runs": [
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 3,
+      "final": "Opened a ticket for order O-1018 and told cust-37.",
+      "finished": true,
+      "incarnations": 4,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": 0,
+        "site": "model.chunk",
+        "timed": true
+       },
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We opened a ticket about order O-1018 and will reply there.\",\"to\":\"cust-37\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"cust-37 reports a problem; order status is processing.\",\"queue\":\"support\",\"title\":\"Problem with order O-1018\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       0.1334308185848422,
+       0.6915651736346257,
+       0.055683228679464944
+      ],
+      "resume_ms": [
+       612.7,
+       248.4
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0003",
+      "tokens_respent": 1068,
+      "tokens_spent": 2645,
+      "type": "support_ticket",
+      "wall_s": 1.299
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 3,
+      "extra_model_calls": 4,
+      "final": "Refunded part of order O-1034 to cust-19 and confirmed.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 6,
+        "site": "model.chunk",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":54965,\"order_id\":\"O-1034\",\"reason\":\"partial refund\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We refunded 549.65 on order O-1034.\",\"to\":\"cust-19\"}",
+        2
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":54965,\"order_id\":\"O-1034\",\"reason\":\"partial refund\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 8,
+      "parks": 0,
+      "plan": [
+       1.0470153482287436,
+       0.8824768982245943,
+       0.835313526436083
+      ],
+      "resume_ms": [
+       550.2
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0005",
+      "tokens_respent": 1521,
+      "tokens_spent": 3051,
+      "type": "refund_with_approval",
+      "wall_s": 1.6372
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 3,
+      "final": "Wrote the summary for order O-1096 and told ops.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": 4,
+        "site": "model.chunk",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order O-1096\\nCustomer cust-17\\nTotal 25950 cents\\nStatus paid\\n\",\"name\":\"O-1096-summary.txt\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Summary file O-1096-summary.txt is written.\",\"to\":\"ops\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       0.3171703636549751,
+       0.5226627823887546
+      ],
+      "resume_ms": [
+       399.9,
+       256.7
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0014",
+      "tokens_respent": 1050,
+      "tokens_spent": 2587,
+      "type": "report_file",
+      "wall_s": 1.2308
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 4,
+      "extra_model_calls": 7,
+      "final": "Refunded part of order O-1104 to cust-49 and confirmed.",
+      "finished": true,
+      "incarnations": 4,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 0,
+        "site": "model.chunk",
+        "timed": true
+       },
+       {
+        "op": 3,
+        "site": "approval.row_created",
+        "timed": true
+       },
+       {
+        "op": 6,
+        "site": "model.chunk",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":8755,\"order_id\":\"O-1104\",\"reason\":\"partial refund\"}",
+        3
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We refunded 87.55 on order O-1104.\",\"to\":\"cust-49\"}",
+        2
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":8755,\"order_id\":\"O-1104\",\"reason\":\"partial refund\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 11,
+      "parks": 0,
+      "plan": [
+       0.5937603528902028,
+       0.4197209304034744,
+       0.5287813859684972
+      ],
+      "resume_ms": [
+       160.6,
+       189.3,
+       506.0
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0015",
+      "tokens_respent": 2409,
+      "tokens_spent": 3924,
+      "type": "refund_with_approval",
+      "wall_s": 2.1213
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 2,
+      "extra_model_calls": 3,
+      "final": "Refunded part of order O-1134 to cust-02 and confirmed.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": 5,
+        "site": "tool.intent_journaled",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":19885,\"order_id\":\"O-1134\",\"reason\":\"partial refund\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We refunded 198.85 on order O-1134.\",\"to\":\"cust-02\"}",
+        1
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":19885,\"order_id\":\"O-1134\",\"reason\":\"partial refund\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       0.2581217102173534,
+       0.725382219676325,
+       0.8883208186216485
+      ],
+      "resume_ms": [
+       402.7,
+       427.7
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0020",
+      "tokens_respent": 1081,
+      "tokens_spent": 2646,
+      "type": "refund_with_approval",
+      "wall_s": 1.7041
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 2,
+      "extra_model_calls": 4,
+      "final": "Wrote the summary for order O-1199 and told ops.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": 6,
+        "site": "model.chunk",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order O-1199\\nCustomer cust-14\\nTotal 9650 cents\\nStatus packed\\n\",\"name\":\"O-1199-summary.txt\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Summary file O-1199-summary.txt is written.\",\"to\":\"ops\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 8,
+      "parks": 0,
+      "plan": [
+       0.10358472342141598,
+       0.766800214078975,
+       0.8366571400289942
+      ],
+      "resume_ms": [
+       667.0,
+       299.7
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0029",
+      "tokens_respent": 1550,
+      "tokens_spent": 3114,
+      "type": "report_file",
+      "wall_s": 1.212
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 2,
+      "final": "Refunded part of order O-1239 to cust-28 and confirmed.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 3,
+        "site": "approval.row_created",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":45825,\"order_id\":\"O-1239\",\"reason\":\"partial refund\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We refunded 458.25 on order O-1239.\",\"to\":\"cust-28\"}",
+        1
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":45825,\"order_id\":\"O-1239\",\"reason\":\"partial refund\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 6,
+      "parks": 0,
+      "plan": [
+       0.772769367184761
+      ],
+      "resume_ms": [
+       178.4
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0035",
+      "tokens_respent": 633,
+      "tokens_spent": 2160,
+      "type": "refund_with_approval",
+      "wall_s": 1.3397
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 2,
+      "extra_model_calls": 3,
+      "final": "Refunded part of order O-1310 to cust-16 and confirmed.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 5,
+        "site": "service.before_apply",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":64690,\"order_id\":\"O-1310\",\"reason\":\"partial refund\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We refunded 646.90 on order O-1310.\",\"to\":\"cust-16\"}",
+        1
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":64690,\"order_id\":\"O-1310\",\"reason\":\"partial refund\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       0.837232290875653,
+       1.0748384158404216,
+       0.9318462268854538
+      ],
+      "resume_ms": [
+       509.0
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0045",
+      "tokens_respent": 1053,
+      "tokens_spent": 2580,
+      "type": "refund_with_approval",
+      "wall_s": 1.4728
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 4,
+      "extra_model_calls": 8,
+      "final": "Opened a ticket for order O-1334 and told cust-18.",
+      "finished": true,
+      "incarnations": 4,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": 6,
+        "site": "model.chunk",
+        "timed": true
+       },
+       {
+        "op": 6,
+        "site": "model.chunk",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We opened a ticket about order O-1334 and will reply there.\",\"to\":\"cust-18\"}",
+        3
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"cust-18 reports a problem; order status is processing.\",\"queue\":\"support\",\"title\":\"Problem with order O-1334\"}",
+        3
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 12,
+      "parks": 0,
+      "plan": [
+       0.1607916544401422,
+       0.7981571050753097,
+       0.35969904007105635
+      ],
+      "resume_ms": [
+       596.8,
+       343.0,
+       340.9
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0048",
+      "tokens_respent": 3193,
+      "tokens_spent": 4794,
+      "type": "support_ticket",
+      "wall_s": 1.711
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 3,
+      "final": "Wrote the summary for order O-1340 and told ops.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 5,
+        "site": "service.before_apply",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order O-1340\\nCustomer cust-22\\nTotal 38365 cents\\nStatus packed\\n\",\"name\":\"O-1340-summary.txt\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Summary file O-1340-summary.txt is written.\",\"to\":\"ops\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       0.7864349960567747,
+       0.43187738855065816
+      ],
+      "resume_ms": [
+       301.2
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0049",
+      "tokens_respent": 1060,
+      "tokens_spent": 2599,
+      "type": "report_file",
+      "wall_s": 1.1819
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 2,
+      "extra_model_calls": 3,
+      "final": "Refunded part of order O-1346 to cust-20 and confirmed.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 5,
+        "site": "tool.intent_journaled",
+        "timed": true
+       },
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":5885,\"order_id\":\"O-1346\",\"reason\":\"partial refund\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We refunded 58.85 on order O-1346.\",\"to\":\"cust-20\"}",
+        1
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":5885,\"order_id\":\"O-1346\",\"reason\":\"partial refund\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       1.0030200815876908,
+       0.03300789933919742,
+       1.1550433850477693
+      ],
+      "resume_ms": [
+       490.1
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0050",
+      "tokens_respent": 1050,
+      "tokens_spent": 2573,
+      "type": "refund_with_approval",
+      "wall_s": 1.6331
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 3,
+      "final": "Wrote the summary for order O-1408 and told ops.",
+      "finished": true,
+      "incarnations": 4,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": 4,
+        "site": "model.chunk",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order O-1408\\nCustomer cust-10\\nTotal 38995 cents\\nStatus shipped\\n\",\"name\":\"O-1408-summary.txt\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Summary file O-1408-summary.txt is written.\",\"to\":\"ops\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       0.15102323570437484,
+       0.4630573794999975,
+       0.40967153349104757
+      ],
+      "resume_ms": [
+       253.3,
+       302.4
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0059",
+      "tokens_respent": 1080,
+      "tokens_spent": 2646,
+      "type": "report_file",
+      "wall_s": 1.5384
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 4,
+      "final": "Refunded part of order O-1452 to cust-22 and confirmed.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 3,
+        "site": "service.before_apply",
+        "timed": true
+       },
+       {
+        "op": 3,
+        "site": "approval.request_journaled",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":11785,\"order_id\":\"O-1452\",\"reason\":\"partial refund\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We refunded 117.85 on order O-1452.\",\"to\":\"cust-22\"}",
+        1
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":11785,\"order_id\":\"O-1452\",\"reason\":\"partial refund\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 8,
+      "parks": 0,
+      "plan": [
+       1.0506487312722685,
+       0.21071341810977232
+      ],
+      "resume_ms": [
+       204.1,
+       168.1
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0065",
+      "tokens_respent": 1254,
+      "tokens_spent": 2769,
+      "type": "refund_with_approval",
+      "wall_s": 1.8614
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 3,
+      "final": "Wrote the summary for order O-1511 and told ops.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": 5,
+        "site": "service.before_apply",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order O-1511\\nCustomer cust-08\\nTotal 43260 cents\\nStatus shipped\\n\",\"name\":\"O-1511-summary.txt\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Summary file O-1511-summary.txt is written.\",\"to\":\"ops\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       0.0803593353094728,
+       0.8199386455392397
+      ],
+      "resume_ms": [
+       673.4,
+       290.7
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0074",
+      "tokens_respent": 1080,
+      "tokens_spent": 2646,
+      "type": "report_file",
+      "wall_s": 1.3315
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 2,
+      "final": "Refunded part of order O-1522 to cust-50 and confirmed.",
+      "finished": true,
+      "incarnations": 4,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": 3,
+        "site": "service.before_apply",
+        "timed": true
+       },
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":4045,\"order_id\":\"O-1522\",\"reason\":\"partial refund\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We refunded 40.45 on order O-1522.\",\"to\":\"cust-50\"}",
+        1
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":4045,\"order_id\":\"O-1522\",\"reason\":\"partial refund\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 6,
+      "parks": 0,
+      "plan": [
+       0.19170571937874212,
+       0.9071959217703799,
+       0.10468802938504336
+      ],
+      "resume_ms": [
+       602.7,
+       180.5
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0075",
+      "tokens_respent": 632,
+      "tokens_spent": 2158,
+      "type": "refund_with_approval",
+      "wall_s": 1.847
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 2,
+      "extra_model_calls": 5,
+      "final": "Wrote the summary for order O-1621 and told ops.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 0,
+        "site": "model.chunk",
+        "timed": true
+       },
+       {
+        "op": 6,
+        "site": "journal.completed",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order O-1621\\nCustomer cust-25\\nTotal 25570 cents\\nStatus shipped\\n\",\"name\":\"O-1621-summary.txt\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Summary file O-1621-summary.txt is written.\",\"to\":\"ops\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 9,
+      "parks": 0,
+      "plan": [
+       0.6481251221274258,
+       0.35499968863713305,
+       0.633057968654972
+      ],
+      "resume_ms": [
+       130.0
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0089",
+      "tokens_respent": 1829,
+      "tokens_spent": 3387,
+      "type": "report_file",
+      "wall_s": 1.3841
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 4,
+      "extra_model_calls": 6,
+      "final": "Refunded part of order O-1629 to cust-35 and confirmed.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 6,
+        "site": "model.before_call",
+        "timed": true
+       },
+       {
+        "op": 3,
+        "site": "approval.request_journaled",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":15330,\"order_id\":\"O-1629\",\"reason\":\"partial refund\"}",
+        3
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We refunded 153.30 on order O-1629.\",\"to\":\"cust-35\"}",
+        2
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":15330,\"order_id\":\"O-1629\",\"reason\":\"partial refund\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 10,
+      "parks": 0,
+      "plan": [
+       1.0209795358981018,
+       0.2317646831702987
+      ],
+      "resume_ms": [
+       571.8
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0090",
+      "tokens_respent": 1674,
+      "tokens_spent": 3192,
+      "type": "refund_with_approval",
+      "wall_s": 1.9673
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 3,
+      "final": "Charged cust-35 for order O-1642 and sent the receipt.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 5,
+        "site": "service.before_apply",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Receipt: 45.15 charged for order O-1642. Thank you.\",\"to\":\"cust-35\"}",
+        1
+       ],
+       [
+        "payments",
+        "charge",
+        "{\"account\":\"cust-35\",\"amount_cents\":4515,\"memo\":\"order O-1642\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       0.7632767621648109,
+       0.6428268156125093,
+       0.4213982107729275
+      ],
+      "resume_ms": [
+       230.0
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0092",
+      "tokens_respent": 1037,
+      "tokens_spent": 2545,
+      "type": "bill_and_receipt",
+      "wall_s": 1.099
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 3,
+      "final": "Opened a ticket for order O-1646 and told cust-56.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 5,
+        "site": "service.before_apply",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We opened a ticket about order O-1646 and will reply there.\",\"to\":\"cust-56\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"cust-56 reports a problem; order status is delayed.\",\"queue\":\"support\",\"title\":\"Problem with order O-1646\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       0.6904803423471142
+      ],
+      "resume_ms": [
+       308.9
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0093",
+      "tokens_respent": 1097,
+      "tokens_spent": 2691,
+      "type": "support_ticket",
+      "wall_s": 1.094
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 3,
+      "final": "Charged cust-35 for order O-1672 and sent the receipt.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 4,
+        "site": "model.chunk",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Receipt: 553.05 charged for order O-1672. Thank you.\",\"to\":\"cust-35\"}",
+        1
+       ],
+       [
+        "payments",
+        "charge",
+        "{\"account\":\"cust-35\",\"amount_cents\":55305,\"memo\":\"order O-1672\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       0.7223920267386211
+      ],
+      "resume_ms": [
+       254.8
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0097",
+      "tokens_respent": 1019,
+      "tokens_spent": 2530,
+      "type": "bill_and_receipt",
+      "wall_s": 1.1223
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 2,
+      "extra_model_calls": 4,
+      "final": "Opened a ticket for order O-1680 and told cust-17.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 6,
+        "site": "model.chunk",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We opened a ticket about order O-1680 and will reply there.\",\"to\":\"cust-17\"}",
+        2
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"cust-17 reports a problem; order status is packed.\",\"queue\":\"support\",\"title\":\"Problem with order O-1680\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 8,
+      "parks": 0,
+      "plan": [
+       0.8491304159885261
+      ],
+      "resume_ms": [
+       308.8
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0098",
+      "tokens_respent": 1557,
+      "tokens_spent": 3128,
+      "type": "support_ticket",
+      "wall_s": 1.1944
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 2,
+      "extra_model_calls": 4,
+      "final": "Opened a ticket for order O-1718 and told cust-55.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 6,
+        "site": "journal.completed",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We opened a ticket about order O-1718 and will reply there.\",\"to\":\"cust-55\"}",
+        2
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"cust-55 reports a problem; order status is processing.\",\"queue\":\"support\",\"title\":\"Problem with order O-1718\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 8,
+      "parks": 0,
+      "plan": [
+       0.7939835846467546
+      ],
+      "resume_ms": [],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0103",
+      "tokens_respent": 1577,
+      "tokens_spent": 3154,
+      "type": "support_ticket",
+      "wall_s": 1.1373
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 2,
+      "final": "Refunded part of order O-1731 to cust-28 and confirmed.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 3,
+        "site": "service.before_apply",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":57070,\"order_id\":\"O-1731\",\"reason\":\"partial refund\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We refunded 570.70 on order O-1731.\",\"to\":\"cust-28\"}",
+        1
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":57070,\"order_id\":\"O-1731\",\"reason\":\"partial refund\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 6,
+      "parks": 0,
+      "plan": [
+       0.8474781362277009
+      ],
+      "resume_ms": [
+       173.3
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0105",
+      "tokens_respent": 628,
+      "tokens_spent": 2146,
+      "type": "refund_with_approval",
+      "wall_s": 1.4451
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 3,
+      "final": "Wrote the summary for order O-1757 and told ops.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 4,
+        "site": "model.chunk",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order O-1757\\nCustomer cust-05\\nTotal 52170 cents\\nStatus packed\\n\",\"name\":\"O-1757-summary.txt\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Summary file O-1757-summary.txt is written.\",\"to\":\"ops\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       0.7422871439110009,
+       0.7047654971106485
+      ],
+      "resume_ms": [
+       227.1
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0109",
+      "tokens_respent": 1042,
+      "tokens_spent": 2581,
+      "type": "report_file",
+      "wall_s": 1.0865
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 3,
+      "final": "Opened a ticket for order O-1784 and told cust-26.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 5,
+        "site": "service.before_apply",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We opened a ticket about order O-1784 and will reply there.\",\"to\":\"cust-26\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"cust-26 reports a problem; order status is paid.\",\"queue\":\"support\",\"title\":\"Problem with order O-1784\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       0.7423975726702486
+      ],
+      "resume_ms": [
+       321.3
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0113",
+      "tokens_respent": 1096,
+      "tokens_spent": 2688,
+      "type": "support_ticket",
+      "wall_s": 1.1611
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 4,
+      "final": "Refunded part of order O-1801 to cust-58 and confirmed.",
+      "finished": true,
+      "incarnations": 4,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": 3,
+        "site": "service.before_apply",
+        "timed": true
+       },
+       {
+        "op": 3,
+        "site": "approval.request_journaled",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":68585,\"order_id\":\"O-1801\",\"reason\":\"partial refund\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We refunded 685.85 on order O-1801.\",\"to\":\"cust-58\"}",
+        1
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":68585,\"order_id\":\"O-1801\",\"reason\":\"partial refund\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 8,
+      "parks": 0,
+      "plan": [
+       0.16338062464936837,
+       0.8712895283425104,
+       0.1665571876058093
+      ],
+      "resume_ms": [
+       551.1,
+       165.0,
+       175.0
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0115",
+      "tokens_respent": 1266,
+      "tokens_spent": 2795,
+      "type": "refund_with_approval",
+      "wall_s": 1.8292
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 3,
+      "final": "Charged cust-04 for order O-1818 and sent the receipt.",
+      "finished": true,
+      "incarnations": 4,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 1,
+        "site": "tool.intent_journaled",
+        "timed": true
+       },
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Receipt: 534.90 charged for order O-1818. Thank you.\",\"to\":\"cust-04\"}",
+        1
+       ],
+       [
+        "payments",
+        "charge",
+        "{\"account\":\"cust-04\",\"amount_cents\":53490,\"memo\":\"order O-1818\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       0.7026080222638563,
+       0.07612076653215508,
+       0.037224464660216665
+      ],
+      "resume_ms": [
+       237.7
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0117",
+      "tokens_respent": 621,
+      "tokens_spent": 2132,
+      "type": "bill_and_receipt",
+      "wall_s": 1.2825
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 4,
+      "final": "Charged cust-26 for order O-1850 and sent the receipt.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 1,
+        "site": "service.after_apply",
+        "timed": true
+       },
+       {
+        "op": 5,
+        "site": "tool.intent_journaled",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Receipt: 497.80 charged for order O-1850. Thank you.\",\"to\":\"cust-26\"}",
+        1
+       ],
+       [
+        "payments",
+        "charge",
+        "{\"account\":\"cust-26\",\"amount_cents\":49780,\"memo\":\"order O-1850\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 8,
+      "parks": 0,
+      "plan": [
+       0.6614107742248655,
+       0.24433791523291531
+      ],
+      "resume_ms": [
+       132.9,
+       254.8
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0122",
+      "tokens_respent": 1321,
+      "tokens_spent": 2844,
+      "type": "bill_and_receipt",
+      "wall_s": 1.2863
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 3,
+      "final": "Charged cust-28 for order O-1882 and sent the receipt.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": 3,
+        "site": "service.before_apply",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Receipt: 460.00 charged for order O-1882. Thank you.\",\"to\":\"cust-28\"}",
+        1
+       ],
+       [
+        "payments",
+        "charge",
+        "{\"account\":\"cust-28\",\"amount_cents\":46000,\"memo\":\"order O-1882\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       0.28111328329498103,
+       0.5222984042375195,
+       0.45755948432204085
+      ],
+      "resume_ms": [
+       392.3,
+       280.5
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0127",
+      "tokens_respent": 1050,
+      "tokens_spent": 2576,
+      "type": "bill_and_receipt",
+      "wall_s": 1.2562
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 2,
+      "final": "Refunded part of order O-1908 to cust-37 and confirmed.",
+      "finished": true,
+      "incarnations": 4,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": 3,
+        "site": "approval.row_created",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":26770,\"order_id\":\"O-1908\",\"reason\":\"partial refund\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We refunded 267.70 on order O-1908.\",\"to\":\"cust-37\"}",
+        1
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":26770,\"order_id\":\"O-1908\",\"reason\":\"partial refund\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 6,
+      "parks": 0,
+      "plan": [
+       0.1769776113921227,
+       0.23995060462109233,
+       0.5579503754168698
+      ],
+      "resume_ms": [
+       418.9,
+       168.7
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0130",
+      "tokens_respent": 628,
+      "tokens_spent": 2146,
+      "type": "refund_with_approval",
+      "wall_s": 1.6138
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 5,
+      "final": "Wrote the summary for order O-1931 and told ops.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 5,
+        "site": "service.before_apply",
+        "timed": true
+       },
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order O-1931\\nCustomer cust-30\\nTotal 81440 cents\\nStatus delayed\\n\",\"name\":\"O-1931-summary.txt\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Summary file O-1931-summary.txt is written.\",\"to\":\"ops\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 9,
+      "parks": 0,
+      "plan": [
+       0.6852604206074558,
+       0.163989108498874
+      ],
+      "resume_ms": [
+       230.8
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0134",
+      "tokens_respent": 1697,
+      "tokens_spent": 3239,
+      "type": "report_file",
+      "wall_s": 1.1998
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 3,
+      "final": "Told cust-42 the status of order O-1950.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": 2,
+        "site": "model.before_call",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Your order O-1950 is packed. We will write again when that changes.\",\"to\":\"cust-42\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 6,
+      "parks": 0,
+      "plan": [
+       0.1999953397283993,
+       0.496365765335977
+      ],
+      "resume_ms": [
+       411.6,
+       251.8
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0136",
+      "tokens_respent": 1047,
+      "tokens_spent": 2099,
+      "type": "status_notice",
+      "wall_s": 1.0508
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 2,
+      "final": "Charged cust-35 for order O-1956 and sent the receipt.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 1,
+        "site": "service.after_apply",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Receipt: 566.45 charged for order O-1956. Thank you.\",\"to\":\"cust-35\"}",
+        1
+       ],
+       [
+        "payments",
+        "charge",
+        "{\"account\":\"cust-35\",\"amount_cents\":56645,\"memo\":\"order O-1956\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 6,
+      "parks": 0,
+      "plan": [
+       0.6106696092786943,
+       0.3839701204275494
+      ],
+      "resume_ms": [
+       163.4
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0137",
+      "tokens_respent": 627,
+      "tokens_spent": 2150,
+      "type": "bill_and_receipt",
+      "wall_s": 0.9797
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 2,
+      "extra_model_calls": 4,
+      "final": "Charged cust-33 for order O-1991 and sent the receipt.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": 6,
+        "site": "model.chunk",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Receipt: 315.55 charged for order O-1991. Thank you.\",\"to\":\"cust-33\"}",
+        2
+       ],
+       [
+        "payments",
+        "charge",
+        "{\"account\":\"cust-33\",\"amount_cents\":31555,\"memo\":\"order O-1991\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 8,
+      "parks": 0,
+      "plan": [
+       0.4544169146090938,
+       0.3479767430765461
+      ],
+      "resume_ms": [
+       156.1,
+       301.4
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0142",
+      "tokens_respent": 1544,
+      "tokens_spent": 3091,
+      "type": "bill_and_receipt",
+      "wall_s": 1.1501
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 3,
+      "final": "Opened a ticket for order O-1995 and told cust-32.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 4,
+        "site": "model.chunk",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We opened a ticket about order O-1995 and will reply there.\",\"to\":\"cust-32\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"cust-32 reports a problem; order status is processing.\",\"queue\":\"support\",\"title\":\"Problem with order O-1995\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       0.6566505808564648,
+       0.854173090051422
+      ],
+      "resume_ms": [
+       234.6
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0143",
+      "tokens_respent": 1081,
+      "tokens_spent": 2682,
+      "type": "support_ticket",
+      "wall_s": 0.9906
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 2,
+      "extra_model_calls": 3,
+      "final": "Wrote the summary for order O-2004 and told ops.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 5,
+        "site": "service.after_apply",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order O-2004\\nCustomer cust-35\\nTotal 18355 cents\\nStatus processing\\n\",\"name\":\"O-2004-summary.txt\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Summary file O-2004-summary.txt is written.\",\"to\":\"ops\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       0.7261461505849177
+      ],
+      "resume_ms": [
+       254.2
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0144",
+      "tokens_respent": 1084,
+      "tokens_spent": 2656,
+      "type": "report_file",
+      "wall_s": 1.0728
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 3,
+      "final": "Opened a ticket for order O-2029 and told cust-02.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 5,
+        "site": "service.before_apply",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We opened a ticket about order O-2029 and will reply there.\",\"to\":\"cust-02\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"cust-02 reports a problem; order status is paid.\",\"queue\":\"support\",\"title\":\"Problem with order O-2029\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       0.68276033402883,
+       0.46915257004997285
+      ],
+      "resume_ms": [
+       232.5
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0148",
+      "tokens_respent": 1095,
+      "tokens_spent": 2685,
+      "type": "support_ticket",
+      "wall_s": 1.0146
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 3,
+      "extra_model_calls": 3,
+      "final": "Refunded part of order O-2045 to cust-03 and confirmed.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 5,
+        "site": "service.after_apply",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":13655,\"order_id\":\"O-2045\",\"reason\":\"partial refund\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We refunded 136.55 on order O-2045.\",\"to\":\"cust-03\"}",
+        2
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":13655,\"order_id\":\"O-2045\",\"reason\":\"partial refund\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       0.8604808205027588,
+       0.798381546242717,
+       0.8073676085082867
+      ],
+      "resume_ms": [
+       438.0
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0150",
+      "tokens_respent": 1053,
+      "tokens_spent": 2580,
+      "type": "refund_with_approval",
+      "wall_s": 1.3391
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 3,
+      "extra_model_calls": 7,
+      "final": "Wrote the summary for order O-2107 and told ops.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 6,
+        "site": "model.chunk",
+        "timed": true
+       },
+       {
+        "op": 5,
+        "site": "service.before_apply",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order O-2107\\nCustomer cust-23\\nTotal 45365 cents\\nStatus packed\\n\",\"name\":\"O-2107-summary.txt\"}",
+        3
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Summary file O-2107-summary.txt is written.\",\"to\":\"ops\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 11,
+      "parks": 0,
+      "plan": [
+       0.7914632774111284,
+       0.2886282806132797
+      ],
+      "resume_ms": [
+       328.8
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0159",
+      "tokens_respent": 2635,
+      "tokens_spent": 4201,
+      "type": "report_file",
+      "wall_s": 1.4559
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 2,
+      "final": "Wrote the summary for order O-2144 and told ops.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 3,
+        "site": "service.after_apply",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order O-2144\\nCustomer cust-42\\nTotal 70470 cents\\nStatus shipped\\n\",\"name\":\"O-2144-summary.txt\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Summary file O-2144-summary.txt is written.\",\"to\":\"ops\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 6,
+      "parks": 0,
+      "plan": [
+       0.6580473817215154,
+       0.6768500611749038
+      ],
+      "resume_ms": [
+       162.3
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0164",
+      "tokens_respent": 643,
+      "tokens_spent": 2201,
+      "type": "report_file",
+      "wall_s": 1.0244
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 3,
+      "final": "Charged cust-26 for order O-2162 and sent the receipt.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": 3,
+        "site": "service.before_apply",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Receipt: 892.30 charged for order O-2162. Thank you.\",\"to\":\"cust-26\"}",
+        1
+       ],
+       [
+        "payments",
+        "charge",
+        "{\"account\":\"cust-26\",\"amount_cents\":89230,\"memo\":\"order O-2162\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       0.2768895441224694,
+       0.46972337612462783
+      ],
+      "resume_ms": [
+       346.3,
+       238.2
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0167",
+      "tokens_respent": 1048,
+      "tokens_spent": 2571,
+      "type": "bill_and_receipt",
+      "wall_s": 1.141
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 2,
+      "extra_model_calls": 4,
+      "final": "Opened a ticket for order O-2173 and told cust-51.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 6,
+        "site": "model.chunk",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We opened a ticket about order O-2173 and will reply there.\",\"to\":\"cust-51\"}",
+        2
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"cust-51 reports a problem; order status is packed.\",\"queue\":\"support\",\"title\":\"Problem with order O-2173\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 8,
+      "parks": 0,
+      "plan": [
+       0.7183352954190265
+      ],
+      "resume_ms": [
+       308.3
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0168",
+      "tokens_respent": 1565,
+      "tokens_spent": 3136,
+      "type": "support_ticket",
+      "wall_s": 1.0632
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 3,
+      "final": "Wrote the summary for order O-2216 and told ops.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 4,
+        "site": "model.before_call",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order O-2216\\nCustomer cust-49\\nTotal 27220 cents\\nStatus packed\\n\",\"name\":\"O-2216-summary.txt\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Summary file O-2216-summary.txt is written.\",\"to\":\"ops\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       0.6918106528941054,
+       0.6624338729764775
+      ],
+      "resume_ms": [
+       280.0
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0174",
+      "tokens_respent": 1058,
+      "tokens_spent": 2624,
+      "type": "report_file",
+      "wall_s": 1.0634
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 2,
+      "final": "Refunded part of order O-2224 to cust-01 and confirmed.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 3,
+        "site": "service.before_apply",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":9715,\"order_id\":\"O-2224\",\"reason\":\"partial refund\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We refunded 97.15 on order O-2224.\",\"to\":\"cust-01\"}",
+        1
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":9715,\"order_id\":\"O-2224\",\"reason\":\"partial refund\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 6,
+      "parks": 0,
+      "plan": [
+       0.8247552124961097
+      ],
+      "resume_ms": [
+       161.3
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0175",
+      "tokens_respent": 628,
+      "tokens_spent": 2145,
+      "type": "refund_with_approval",
+      "wall_s": 1.2846
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 5,
+      "extra_model_calls": 9,
+      "final": "Refunded part of order O-2254 to cust-38 and confirmed.",
+      "finished": true,
+      "incarnations": 4,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 3,
+        "site": "approval.request_journaled",
+        "timed": true
+       },
+       {
+        "op": 6,
+        "site": "journal.completed",
+        "timed": true
+       },
+       {
+        "op": 5,
+        "site": "service.before_apply",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":12840,\"order_id\":\"O-2254\",\"reason\":\"partial refund\"}",
+        3
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We refunded 128.40 on order O-2254.\",\"to\":\"cust-38\"}",
+        2
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":12840,\"order_id\":\"O-2254\",\"reason\":\"partial refund\"}",
+        3
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 13,
+      "parks": 0,
+      "plan": [
+       0.5702217338833476,
+       0.5133694451236802,
+       0.47503190117570787
+      ],
+      "resume_ms": [
+       171.7
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0180",
+      "tokens_respent": 3216,
+      "tokens_spent": 4745,
+      "type": "refund_with_approval",
+      "wall_s": 2.0871
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 3,
+      "final": "Told cust-09 the status of order O-2261.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 4,
+        "site": "journal.completed",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Your order O-2261 is shipped. We will write again when that changes.\",\"to\":\"cust-09\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 6,
+      "parks": 0,
+      "plan": [
+       0.6618147585516112,
+       0.6194198201878558,
+       0.32395515220164717
+      ],
+      "resume_ms": [],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0181",
+      "tokens_respent": 1019,
+      "tokens_spent": 2038,
+      "type": "status_notice",
+      "wall_s": 0.9165
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 2,
+      "final": "Wrote the summary for order O-2286 and told ops.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": 3,
+        "site": "service.before_apply",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order O-2286\\nCustomer cust-24\\nTotal 50075 cents\\nStatus processing\\n\",\"name\":\"O-2286-summary.txt\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Summary file O-2286-summary.txt is written.\",\"to\":\"ops\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 6,
+      "parks": 0,
+      "plan": [
+       0.5305527219664724,
+       0.23528558688291207
+      ],
+      "resume_ms": [
+       118.4,
+       184.8
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0184",
+      "tokens_respent": 649,
+      "tokens_spent": 2221,
+      "type": "report_file",
+      "wall_s": 1.1152
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 2,
+      "extra_model_calls": 4,
+      "final": "Opened a ticket for order O-2310 and told cust-02.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 6,
+        "site": "journal.completed",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We opened a ticket about order O-2310 and will reply there.\",\"to\":\"cust-02\"}",
+        2
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"cust-02 reports a problem; order status is packed.\",\"queue\":\"support\",\"title\":\"Problem with order O-2310\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 8,
+      "parks": 0,
+      "plan": [
+       0.7404981819798732,
+       0.6292058497530989,
+       0.12065931990364949
+      ],
+      "resume_ms": [],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0188",
+      "tokens_respent": 1592,
+      "tokens_spent": 3184,
+      "type": "support_ticket",
+      "wall_s": 1.1463
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 2,
+      "extra_model_calls": 4,
+      "final": "Wrote the summary for order O-2321 and told ops.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": 6,
+        "site": "model.chunk",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order O-2321\\nCustomer cust-10\\nTotal 47380 cents\\nStatus processing\\n\",\"name\":\"O-2321-summary.txt\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Summary file O-2321-summary.txt is written.\",\"to\":\"ops\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 8,
+      "parks": 0,
+      "plan": [
+       0.5253606871511073,
+       0.38006064113148896,
+       0.47173735044087284
+      ],
+      "resume_ms": [
+       185.4,
+       263.4
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0189",
+      "tokens_respent": 1566,
+      "tokens_spent": 3138,
+      "type": "report_file",
+      "wall_s": 1.2152
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 2,
+      "final": "Refunded part of order O-2323 to cust-08 and confirmed.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": 3,
+        "site": "approval.row_created",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":18845,\"order_id\":\"O-2323\",\"reason\":\"partial refund\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We refunded 188.45 on order O-2323.\",\"to\":\"cust-08\"}",
+        1
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":18845,\"order_id\":\"O-2323\",\"reason\":\"partial refund\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 6,
+      "parks": 0,
+      "plan": [
+       0.686360994822373,
+       0.3070226955162843,
+       0.9067396707111984
+      ],
+      "resume_ms": [
+       108.4,
+       154.4
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0190",
+      "tokens_respent": 633,
+      "tokens_spent": 2162,
+      "type": "refund_with_approval",
+      "wall_s": 1.5167
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 4,
+      "final": "Opened a ticket for order O-2417 and told cust-01.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 0,
+        "site": "model.chunk",
+        "timed": true
+       },
+       {
+        "op": 5,
+        "site": "service.before_apply",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We opened a ticket about order O-2417 and will reply there.\",\"to\":\"cust-01\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"cust-01 reports a problem; order status is delayed.\",\"queue\":\"support\",\"title\":\"Problem with order O-2417\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 8,
+      "parks": 0,
+      "plan": [
+       0.572492069141845,
+       0.26210257157410716,
+       0.5282841710653773
+      ],
+      "resume_ms": [
+       130.6,
+       256.6
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0203",
+      "tokens_respent": 1376,
+      "tokens_spent": 2968,
+      "type": "support_ticket",
+      "wall_s": 1.2839
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 2,
+      "final": "Refunded part of order O-2434 to cust-26 and confirmed.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 3,
+        "site": "approval.request_journaled",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":5455,\"order_id\":\"O-2434\",\"reason\":\"partial refund\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We refunded 54.55 on order O-2434.\",\"to\":\"cust-26\"}",
+        1
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":5455,\"order_id\":\"O-2434\",\"reason\":\"partial refund\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 6,
+      "parks": 0,
+      "plan": [
+       0.6558607662093372
+      ],
+      "resume_ms": [
+       177.2
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0205",
+      "tokens_respent": 650,
+      "tokens_spent": 2212,
+      "type": "refund_with_approval",
+      "wall_s": 1.2174
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 3,
+      "final": "Charged cust-28 for order O-2446 and sent the receipt.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 5,
+        "site": "service.before_apply",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Receipt: 87.30 charged for order O-2446. Thank you.\",\"to\":\"cust-28\"}",
+        1
+       ],
+       [
+        "payments",
+        "charge",
+        "{\"account\":\"cust-28\",\"amount_cents\":8730,\"memo\":\"order O-2446\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       0.8551411200461322
+      ],
+      "resume_ms": [
+       270.0
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0207",
+      "tokens_respent": 1046,
+      "tokens_spent": 2566,
+      "type": "bill_and_receipt",
+      "wall_s": 1.2257
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 3,
+      "final": "Wrote the summary for order O-2459 and told ops.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": 5,
+        "site": "service.before_apply",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order O-2459\\nCustomer cust-38\\nTotal 72540 cents\\nStatus shipped\\n\",\"name\":\"O-2459-summary.txt\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Summary file O-2459-summary.txt is written.\",\"to\":\"ops\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       0.12709685187073738,
+       0.6394896568337254
+      ],
+      "resume_ms": [
+       489.7,
+       261.7
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0209",
+      "tokens_respent": 1080,
+      "tokens_spent": 2646,
+      "type": "report_file",
+      "wall_s": 1.273
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 2,
+      "final": "Opened a ticket for order O-2554 and told cust-35.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": 0,
+        "site": "model.chunk",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We opened a ticket about order O-2554 and will reply there.\",\"to\":\"cust-35\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"cust-35 reports a problem; order status is packed.\",\"queue\":\"support\",\"title\":\"Problem with order O-2554\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 6,
+      "parks": 0,
+      "plan": [
+       0.49575450460783754,
+       0.2603804801259551
+      ],
+      "resume_ms": [
+       187.2,
+       250.5
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0223",
+      "tokens_respent": 653,
+      "tokens_spent": 2245,
+      "type": "support_ticket",
+      "wall_s": 1.1323
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 2,
+      "extra_model_calls": 4,
+      "final": "Wrote the summary for order O-2566 and told ops.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 4,
+        "site": "model.chunk",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order O-2566\\nCustomer cust-25\\nTotal 68085 cents\\nStatus delayed\\n\",\"name\":\"O-2566-summary.txt\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Summary file O-2566-summary.txt is written.\",\"to\":\"ops\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 8,
+      "parks": 0,
+      "plan": [
+       0.741792710200351
+      ],
+      "resume_ms": [
+       340.4
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0224",
+      "tokens_respent": 1539,
+      "tokens_spent": 3081,
+      "type": "report_file",
+      "wall_s": 1.1586
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 3,
+      "final": "Told cust-19 the status of order O-2581.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 4,
+        "site": "model.chunk",
+        "timed": true
+       },
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Your order O-2581 is packed. We will write again when that changes.\",\"to\":\"cust-19\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 6,
+      "parks": 0,
+      "plan": [
+       0.6645210640778411,
+       0.07217492537342321
+      ],
+      "resume_ms": [
+       206.6
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0226",
+      "tokens_respent": 1026,
+      "tokens_spent": 2064,
+      "type": "status_notice",
+      "wall_s": 0.9852
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 2,
+      "extra_model_calls": 4,
+      "final": "Charged cust-57 for order O-2760 and sent the receipt.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": 6,
+        "site": "model.chunk",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Receipt: 119.50 charged for order O-2760. Thank you.\",\"to\":\"cust-57\"}",
+        2
+       ],
+       [
+        "payments",
+        "charge",
+        "{\"account\":\"cust-57\",\"amount_cents\":11950,\"memo\":\"order O-2760\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 8,
+      "parks": 0,
+      "plan": [
+       0.1369914903724781,
+       0.6737450949713107
+      ],
+      "resume_ms": [
+       481.7,
+       295.7
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0252",
+      "tokens_respent": 1514,
+      "tokens_spent": 3037,
+      "type": "bill_and_receipt",
+      "wall_s": 1.1584
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 3,
+      "final": "Opened a ticket for order O-2802 and told cust-21.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": 4,
+        "site": "model.chunk",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We opened a ticket about order O-2802 and will reply there.\",\"to\":\"cust-21\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"cust-21 reports a problem; order status is shipped.\",\"queue\":\"support\",\"title\":\"Problem with order O-2802\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       0.2049838522127402,
+       0.5803972973008622,
+       0.32871874724655037
+      ],
+      "resume_ms": [
+       458.0,
+       211.9
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0258",
+      "tokens_respent": 1069,
+      "tokens_spent": 2640,
+      "type": "support_ticket",
+      "wall_s": 1.0987
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 2,
+      "final": "Refunded part of order O-2813 to cust-18 and confirmed.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 3,
+        "site": "approval.row_created",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":24280,\"order_id\":\"O-2813\",\"reason\":\"partial refund\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We refunded 242.80 on order O-2813.\",\"to\":\"cust-18\"}",
+        1
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":24280,\"order_id\":\"O-2813\",\"reason\":\"partial refund\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 6,
+      "parks": 0,
+      "plan": [
+       0.7305822827917782,
+       0.8273195435344035,
+       1.0437000382971613
+      ],
+      "resume_ms": [
+       177.4
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0260",
+      "tokens_respent": 633,
+      "tokens_spent": 2162,
+      "type": "refund_with_approval",
+      "wall_s": 1.3803
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 2,
+      "extra_model_calls": 3,
+      "final": "Opened a ticket for order O-2834 and told cust-32.",
+      "finished": true,
+      "incarnations": 4,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": 2,
+        "site": "model.chunk",
+        "timed": true
+       },
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We opened a ticket about order O-2834 and will reply there.\",\"to\":\"cust-32\"}",
+        2
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"cust-32 reports a problem; order status is packed.\",\"queue\":\"support\",\"title\":\"Problem with order O-2834\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       0.5399730525030147,
+       0.22023050027331684,
+       0.05204644925778616
+      ],
+      "resume_ms": [
+       109.9,
+       250.2
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0263",
+      "tokens_respent": 1080,
+      "tokens_spent": 2651,
+      "type": "support_ticket",
+      "wall_s": 1.2289
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 3,
+      "extra_model_calls": 4,
+      "final": "Refunded part of order O-2848 to cust-16 and confirmed.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 6,
+        "site": "journal.completed",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":24005,\"order_id\":\"O-2848\",\"reason\":\"partial refund\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We refunded 240.05 on order O-2848.\",\"to\":\"cust-16\"}",
+        2
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":24005,\"order_id\":\"O-2848\",\"reason\":\"partial refund\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 8,
+      "parks": 0,
+      "plan": [
+       0.9523808082403638,
+       0.7015610843002925
+      ],
+      "resume_ms": [],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0265",
+      "tokens_respent": 1527,
+      "tokens_spent": 3054,
+      "type": "refund_with_approval",
+      "wall_s": 1.4756
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 2,
+      "final": "Refunded part of order O-2957 to cust-07 and confirmed.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 3,
+        "site": "approval.row_created",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":5590,\"order_id\":\"O-2957\",\"reason\":\"partial refund\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We refunded 55.90 on order O-2957.\",\"to\":\"cust-07\"}",
+        1
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":5590,\"order_id\":\"O-2957\",\"reason\":\"partial refund\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 6,
+      "parks": 0,
+      "plan": [
+       0.6862864735508005,
+       0.5576834510507367
+      ],
+      "resume_ms": [
+       155.5
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0280",
+      "tokens_respent": 628,
+      "tokens_spent": 2145,
+      "type": "refund_with_approval",
+      "wall_s": 1.2744
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 3,
+      "final": "Opened a ticket for order O-3014 and told cust-17.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 5,
+        "site": "service.before_apply",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We opened a ticket about order O-3014 and will reply there.\",\"to\":\"cust-17\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"cust-17 reports a problem; order status is delayed.\",\"queue\":\"support\",\"title\":\"Problem with order O-3014\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       0.7164272107654693
+      ],
+      "resume_ms": [
+       263.9
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0288",
+      "tokens_respent": 1080,
+      "tokens_spent": 2651,
+      "type": "support_ticket",
+      "wall_s": 1.156
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 2,
+      "final": "Told cust-45 the status of order O-3030.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": 1,
+        "site": "service.after_apply",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Your order O-3030 is delayed. We will write again when that changes.\",\"to\":\"cust-45\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 5,
+      "parks": 0,
+      "plan": [
+       0.4177804825039808,
+       0.21346203557693644
+      ],
+      "resume_ms": [
+       163.7,
+       163.2
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0291",
+      "tokens_respent": 638,
+      "tokens_spent": 1690,
+      "type": "status_notice",
+      "wall_s": 0.9616
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 2,
+      "extra_model_calls": 4,
+      "final": "Wrote the summary for order O-3054 and told ops.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 6,
+        "site": "journal.completed",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order O-3054\\nCustomer cust-16\\nTotal 63670 cents\\nStatus shipped\\n\",\"name\":\"O-3054-summary.txt\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Summary file O-3054-summary.txt is written.\",\"to\":\"ops\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 8,
+      "parks": 0,
+      "plan": [
+       0.734031831370383,
+       0.5297007629745832,
+       0.5511736795324503
+      ],
+      "resume_ms": [],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0294",
+      "tokens_respent": 1566,
+      "tokens_spent": 3132,
+      "type": "report_file",
+      "wall_s": 1.2605
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 2,
+      "final": "Refunded part of order O-3059 to cust-18 and confirmed.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": null,
+        "site": "boot",
+        "timed": true
+       },
+       {
+        "op": 3,
+        "site": "approval.request_journaled",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":1255,\"order_id\":\"O-3059\",\"reason\":\"partial refund\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We refunded 12.55 on order O-3059.\",\"to\":\"cust-18\"}",
+        1
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":1255,\"order_id\":\"O-3059\",\"reason\":\"partial refund\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 6,
+      "parks": 0,
+      "plan": [
+       0.1522394346916807,
+       0.6731713204921985
+      ],
+      "resume_ms": [
+       551.1,
+       158.1
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0295",
+      "tokens_respent": 627,
+      "tokens_spent": 2142,
+      "type": "refund_with_approval",
+      "wall_s": 1.4191
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 2,
+      "extra_model_calls": 3,
+      "final": "Refunded part of order O-3097 to cust-49 and confirmed.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "op": 5,
+        "site": "tool.intent_journaled",
+        "timed": true
+       }
+      ],
+      "ledger": [
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":11990,\"order_id\":\"O-3097\",\"reason\":\"partial refund\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"We refunded 119.90 on order O-3097.\",\"to\":\"cust-49\"}",
+        1
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":11990,\"order_id\":\"O-3097\",\"reason\":\"partial refund\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       0.6916536306659637,
+       0.8110377110235585
+      ],
+      "resume_ms": [
+       321.8
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0300",
+      "tokens_respent": 1044,
+      "tokens_spent": 2559,
+      "type": "refund_with_approval",
+      "wall_s": 1.1026
+     }
+    ],
+    "summary": {
+     "correct": 232,
+     "dedupe_hits": 0,
+     "duplicate_effects": 106,
+     "extra_model_calls": 306,
+     "finished": 300,
+     "incarnations_mean": 2.307,
+     "key_conflicts": 0,
+     "kills_by_site": {
+      "approval.request_journaled": 6,
+      "approval.row_created": 6,
+      "boot": 270,
+      "journal.completed": 8,
+      "model.before_call": 7,
+      "model.chunk": 40,
+      "service.after_apply": 8,
+      "service.before_apply": 39,
+      "tool.intent_journaled": 11
+     },
+     "kills_fired": 395,
+     "missing_effects": 0,
+     "model_calls": 1446,
+     "predicted_duplicates": null,
+     "resume_ms_median": 257.2,
+     "resume_ms_p95": 569.3,
+     "resume_samples": 309,
+     "runs": 300,
+     "runs_matching_prediction": null,
+     "runs_with_duplicates": 68,
+     "tokens_respent": 102178,
+     "tokens_spent": 536115,
+     "wall_s_median": 0.99195
+    }
+   }
+  },
+  "restart-keyed": {
+   "none": {
+    "runs": [],
+    "summary": {
+     "correct": 300,
+     "dedupe_hits": 0,
+     "duplicate_effects": 0,
+     "extra_model_calls": 0,
+     "finished": 300,
+     "incarnations_mean": 1,
+     "key_conflicts": 0,
+     "kills_by_site": {},
+     "kills_fired": 0,
+     "missing_effects": 0,
+     "model_calls": 1140,
+     "predicted_duplicates": null,
+     "resume_ms_median": null,
+     "resume_ms_p95": null,
+     "resume_samples": 0,
+     "runs": 300,
+     "runs_matching_prediction": null,
+     "runs_with_duplicates": 0,
+     "tokens_respent": 0,
+     "tokens_spent": 433937,
+     "wall_s_median": 0.75005
+    }
+   },
+   "timed": {
+    "runs": [],
+    "summary": {
+     "correct": 300,
+     "dedupe_hits": 98,
+     "duplicate_effects": 0,
+     "extra_model_calls": 292,
+     "finished": 300,
+     "incarnations_mean": 2.127,
+     "key_conflicts": 0,
+     "kills_by_site": {
+      "approval.request_journaled": 10,
+      "approval.row_created": 8,
+      "boot": 219,
+      "journal.completed": 9,
+      "model.before_call": 8,
+      "model.chunk": 31,
+      "service.after_apply": 11,
+      "service.before_apply": 24,
+      "tool.intent_journaled": 19
+     },
+     "kills_fired": 339,
+     "missing_effects": 0,
+     "model_calls": 1432,
+     "predicted_duplicates": null,
+     "resume_ms_median": 236.05,
+     "resume_ms_p95": 502.0,
+     "resume_samples": 270,
+     "runs": 300,
+     "runs_matching_prediction": null,
+     "runs_with_duplicates": 0,
+     "tokens_respent": 96180,
+     "tokens_spent": 530117,
+     "wall_s_median": 0.8471
+    }
+   }
+  },
+  "temporal": {
+   "none": {
+    "runs": [],
+    "summary": {
+     "correct": 300,
+     "dedupe_hits": 0,
+     "duplicate_effects": 0,
+     "extra_model_calls": 0,
+     "finished": 300,
+     "incarnations_mean": 1.2,
+     "key_conflicts": 0,
+     "kills_by_site": {},
+     "kills_fired": 0,
+     "missing_effects": 0,
+     "model_calls": 1140,
+     "predicted_duplicates": null,
+     "resume_ms_median": null,
+     "resume_ms_p95": null,
+     "resume_samples": 0,
+     "runs": 300,
+     "runs_matching_prediction": null,
+     "runs_with_duplicates": 0,
+     "tokens_respent": 0,
+     "tokens_spent": 433937,
+     "wall_s_median": 1.8365
+    }
+   },
+   "timed": {
+    "runs": [],
+    "summary": {
+     "correct": 300,
+     "dedupe_hits": 3,
+     "duplicate_effects": 0,
+     "extra_model_calls": 15,
+     "finished": 300,
+     "incarnations_mean": 2.93,
+     "key_conflicts": 0,
+     "kills_by_site": {
+      "approval.request_journaled": 3,
+      "approval.row_created": 19,
+      "boot": 345,
+      "model.before_call": 2,
+      "model.chunk": 12,
+      "model.stream_done": 79,
+      "service.after_apply": 5,
+      "service.before_apply": 3,
+      "tool.intent_journaled": 7,
+      "tool.response_received": 64
+     },
+     "kills_fired": 539,
+     "missing_effects": 0,
+     "model_calls": 1155,
+     "predicted_duplicates": null,
+     "resume_ms_median": 580.25,
+     "resume_ms_p95": 8917.9,
+     "resume_samples": 350,
+     "runs": 300,
+     "runs_matching_prediction": null,
+     "runs_with_duplicates": 0,
+     "tokens_respent": 4558,
+     "tokens_spent": 438495,
+     "wall_s_median": 2.5509000000000004
+    }
+   }
+  }
+ },
+ "meta": {
+  "chunk_ms": 3.0,
+  "focus": "all",
+  "jobs": 6,
+  "latency_ms": 8.0,
+  "legacy_tools": "",
+  "model": "recorded outputs of a rule-based policy (scripted-policy); no language model",
+  "modes": "timed",
+  "package_version": "0.1.0",
+  "platform": "Linux",
+  "python": "3.12.3",
+  "run_date": "2026-12-17",
+  "runs": 300,
+  "seed": 2026,
+  "slimmed": "after the run: per-run records kept only for runs that were not correct or had a duplicate; digest fields dropped",
+  "task_file_sha256": "sha256:cab19f931560e1507e1737b1235ad6bde392b837f9a7ce4eb52403b5d0d50bf8",
+  "task_set": "eval",
+  "temporal_dev_server": "temporal version 1.11.0 (Server 1.33.0, UI 2.61.0)",
+  "temporalio": "1.38.0"
+ },
+ "reference": {
+  "summary": {
+   "correct": 300,
+   "dedupe_hits": 60,
+   "duplicate_effects": 0,
+   "extra_model_calls": 0,
+   "finished": 300,
+   "incarnations_mean": 1.2,
+   "key_conflicts": 0,
+   "kills_by_site": {},
+   "kills_fired": 0,
+   "missing_effects": 0,
+   "model_calls": 1140,
+   "predicted_duplicates": null,
+   "resume_ms_median": null,
+   "resume_ms_p95": null,
+   "resume_samples": 0,
+   "runs": 300,
+   "runs_matching_prediction": null,
+   "runs_with_duplicates": 0,
+   "tokens_respent": 0,
+   "tokens_spent": 433937,
+   "wall_s_median": 0.8684000000000001
+  }
+ }
+}

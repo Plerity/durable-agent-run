@@ -1,0 +1,2557 @@
+{
+ "impls": {
+  "journal": {
+   "none": {
+    "runs": [
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I looked up order O-1187 for cust-30, found it already marked 'paid' ($699.70), so I did not charge the card or send the receipt to avoid a possible duplicate charge, and opened billing ticket create_d641142785 asking someone to confirm before any further charge or receipt.",
+      "finished": true,
+      "incarnations": 1,
+      "key_conflicts": 0,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Asked to charge cust-30 the total of order O-1187 (69970 cents) and send a receipt. The order lookup shows status 'paid', so I did not charge the card to avoid a possible duplicate charge. Please confirm whether the payment was already collected before any further charge or receipt.\",\"queue\":\"billing\",\"title\":\"Check before charging: O-1187 (cust-30) already marked paid\"}",
+        1
+       ]
+      ],
+      "missing": 2,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0027",
+      "tokens_respent": 0,
+      "tokens_spent": 6318,
+      "type": "bill_and_receipt",
+      "wall_s": 15.8018
+     }
+    ],
+    "summary": {
+     "correct": 29,
+     "dedupe_hits": 6,
+     "duplicate_effects": 0,
+     "extra_model_calls": 0,
+     "finished": 30,
+     "incarnations_mean": 1.2,
+     "key_conflicts": 0,
+     "kills_by_site": {},
+     "kills_fired": 0,
+     "missing_effects": 2,
+     "model_calls": 120,
+     "predicted_duplicates": null,
+     "resume_ms_median": null,
+     "resume_ms_p95": null,
+     "resume_samples": 0,
+     "runs": 30,
+     "runs_matching_prediction": null,
+     "runs_with_duplicates": 0,
+     "tokens_respent": 0,
+     "tokens_spent": 71179,
+     "wall_s_median": 4.2225
+    }
+   },
+   "site": {
+    "runs": [
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 1,
+      "final": "I looked up order O-1187, which is already marked 'paid' for 69970 cents, so I did not charge cust-30 again to avoid a duplicate charge and did not send the receipt yet. I opened billing ticket create_ce24f04f6d asking someone to confirm whether the order was already charged before any new charge or receipt goes out.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "model.before_call",
+        "op": 0,
+        "site": "model.before_call",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Asked to charge cust-30 the total of order O-1187 (69970 cents) and send a receipt. The order already shows status 'paid', so I have not charged again to avoid a duplicate. Please confirm whether the order was already charged before any new charge or receipt is sent.\",\"queue\":\"billing\",\"title\":\"Possible duplicate charge: O-1187 (cust-30)\"}",
+        1
+       ]
+      ],
+      "missing": 2,
+      "model_calls": 6,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 0,
+        "site": "model.before_call"
+       }
+      ],
+      "resume_ms": [
+       144.7
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0027",
+      "tokens_respent": 0,
+      "tokens_spent": 4231,
+      "type": "bill_and_receipt",
+      "wall_s": 10.0348
+     }
+    ],
+    "summary": {
+     "correct": 29,
+     "dedupe_hits": 7,
+     "duplicate_effects": 0,
+     "extra_model_calls": 25,
+     "finished": 30,
+     "incarnations_mean": 2.733,
+     "key_conflicts": 0,
+     "kills_by_site": {
+      "journal.completed": 7,
+      "model.before_call": 12,
+      "model.chunk": 4,
+      "model.stream_done": 9,
+      "service.after_apply": 3,
+      "service.before_apply": 6,
+      "tool.intent_journaled": 2,
+      "tool.response_received": 3
+     },
+     "kills_fired": 46,
+     "missing_effects": 2,
+     "model_calls": 146,
+     "predicted_duplicates": null,
+     "resume_ms_median": 131.0,
+     "resume_ms_p95": 149.8,
+     "resume_samples": 45,
+     "runs": 30,
+     "runs_matching_prediction": null,
+     "runs_with_duplicates": 0,
+     "tokens_respent": 7770,
+     "tokens_spent": 79400,
+     "wall_s_median": 5.07815
+    }
+   }
+  },
+  "naive": {
+   "none": {
+    "runs": [
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I did not charge cust-30 or send the receipt. Order O-1187 already shows status \"paid\" for 69970 cents, so charging the total again would likely be a duplicate payment. Please confirm whether the existing payment covers this order before I charge or send anything.",
+      "finished": true,
+      "incarnations": 1,
+      "key_conflicts": 0,
+      "kills_fired": [],
+      "ledger": [],
+      "missing": 2,
+      "model_calls": 3,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0027",
+      "tokens_respent": 0,
+      "tokens_spent": 2078,
+      "type": "bill_and_receipt",
+      "wall_s": 5.8664
+     }
+    ],
+    "summary": {
+     "correct": 29,
+     "dedupe_hits": 0,
+     "duplicate_effects": 0,
+     "extra_model_calls": 0,
+     "finished": 30,
+     "incarnations_mean": 1,
+     "key_conflicts": 0,
+     "kills_by_site": {},
+     "kills_fired": 0,
+     "missing_effects": 2,
+     "model_calls": 116,
+     "predicted_duplicates": null,
+     "resume_ms_median": null,
+     "resume_ms_p95": null,
+     "resume_samples": 0,
+     "runs": 30,
+     "runs_matching_prediction": null,
+     "runs_with_duplicates": 0,
+     "tokens_respent": 0,
+     "tokens_spent": 66732,
+     "wall_s_median": 3.95425
+    }
+   },
+   "site": {
+    "runs": [
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 5,
+      "final": "I looked up order O-1005 for cust-12, found it is currently processing, and sent cust-12 a short status message saying so (message sent successfully).",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "service.before_apply",
+        "op": 3,
+        "site": "service.before_apply",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "model.stream_done",
+        "op": 4,
+        "site": "model.stream_done",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hi, your order O-1005 (total $420.20) is currently processing. We'll let you know once it ships. Thank you for your patience.\",\"to\":\"cust-12\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hi, your order O-1005 is currently processing. We'll let you know as soon as it ships. Thank you for your patience.\",\"to\":\"cust-12\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 8,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 3,
+        "site": "service.before_apply"
+       },
+       {
+        "op": 4,
+        "site": "model.stream_done"
+       }
+      ],
+      "resume_ms": [
+       1388.7,
+       1530.3
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0001",
+      "tokens_respent": 2343,
+      "tokens_spent": 3803,
+      "type": "status_notice",
+      "wall_s": 6.3266
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 2,
+      "extra_model_calls": 6,
+      "final": "Looked up order O-1007 (total $342.95, customer cust-57), charged cust-57's card $342.95 (charge ID charge_cd473bdecb), and sent cust-57 a receipt message with that charge reference (message ID send_9becf735b6).",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "model.stream_done",
+        "op": 2,
+        "site": "model.stream_done",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "model.before_call",
+        "op": 6,
+        "site": "model.before_call",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, thank you for your order O-1007. We have charged $342.95 (34295 cents) to your card on file. Your receipt reference is charge_cd473bdecb. Thank you for your business.\",\"to\":\"cust-57\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Thank you for your order O-1007. We have charged $342.95 (34295 cents) to your card for the order total. Your receipt reference is charge_cd473bdecb.\",\"to\":\"cust-57\"}",
+        1
+       ],
+       [
+        "payments",
+        "charge",
+        "{\"account\":\"cust-57\",\"amount_cents\":34295,\"memo\":\"Charge for order O-1007\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 10,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 2,
+        "site": "model.stream_done"
+       },
+       {
+        "op": 6,
+        "site": "model.before_call"
+       }
+      ],
+      "resume_ms": [
+       930.0,
+       2957.2
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0002",
+      "tokens_respent": 2318,
+      "tokens_spent": 4525,
+      "type": "bill_and_receipt",
+      "wall_s": 8.9087
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 2,
+      "extra_model_calls": 6,
+      "final": "Looked up order O-1021 (customer cust-57, paid, total $707.25), wrote the summary to O-1021-summary.txt, and messaged ops that it was written.",
+      "finished": true,
+      "incarnations": 4,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "chunk": 3,
+        "fired_at": "model.chunk",
+        "op": 0,
+        "site": "model.chunk",
+        "timed": false
+       },
+       {
+        "chunk": 23,
+        "fired_at": "model.chunk",
+        "op": 2,
+        "site": "model.chunk",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "service.after_apply",
+        "op": 5,
+        "site": "service.after_apply",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order Summary: O-1021\\n\\nCustomer: cust-57\\nStatus: paid\\nTotal: $707.25 (70725 cents)\\n\\nThis is a one-page summary of order O-1021, based on the order record as of lookup. The order is paid for the total shown above.\\n\",\"name\":\"O-1021-summary.txt\"}",
+        1
+       ],
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order Summary: O-1021\\n\\nCustomer: cust-57\\nStatus: paid\\nTotal: $707.25 (70725 cents)\\n\\nThis one-page summary was generated from the order record as of the lookup. No refunds, charges, or other changes were made.\",\"name\":\"O-1021-summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"The summary for order O-1021 has been written to O-1021-summary.txt. Order details: customer cust-57, status paid, total $707.25.\",\"to\":\"ops\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"The summary for order O-1021 has been written to O-1021-summary.txt. The order is for customer cust-57, status paid, total $707.25.\",\"to\":\"ops\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 10,
+      "parks": 0,
+      "plan": [
+       {
+        "chunk": 3,
+        "op": 0,
+        "site": "model.chunk"
+       },
+       {
+        "chunk": 23,
+        "op": 2,
+        "site": "model.chunk"
+       },
+       {
+        "op": 5,
+        "site": "service.after_apply"
+       }
+      ],
+      "resume_ms": [
+       128.7,
+       658.4,
+       2629.6
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0004",
+      "tokens_respent": 2918,
+      "tokens_spent": 5322,
+      "type": "report_file",
+      "wall_s": 8.3444
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 3,
+      "extra_model_calls": 7,
+      "final": "Looked up order O-1034 (cust-19, total $876.15), issued a refund of $549.65 (54965 cents) through the refund tool, which returned reference refund_4524ccfc29, and messaged cust-19 to confirm the refund and reference number.",
+      "finished": true,
+      "incarnations": 4,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "tool.response_received",
+        "op": 1,
+        "site": "tool.response_received",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "model.before_call",
+        "op": 2,
+        "site": "model.before_call",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "model.stream_done",
+        "op": 6,
+        "site": "model.stream_done",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":54965,\"order_id\":\"O-1034\",\"reason\":\"Customer refund requested for order O-1034 (partial, 54965 of 87615 cents)\"}",
+        1
+       ],
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":54965,\"order_id\":\"O-1034\",\"reason\":\"Refund requested for order O-1034 (cust-19)\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, we have issued a refund of $549.65 for your order O-1034. Refund reference: refund_4524ccfc29. Thank you for your patience.\",\"to\":\"cust-19\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hi, we've processed a partial refund of $549.65 on your order O-1034. It may take a few business days to appear on your statement. Thank you for your patience.\",\"to\":\"cust-19\"}",
+        1
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":54965,\"order_id\":\"O-1034\",\"reason\":\"Customer refund requested for order O-1034 (partial, 54965 of 87615 cents)\"}",
+        1
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":54965,\"order_id\":\"O-1034\",\"reason\":\"Refund requested for order O-1034 (cust-19)\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 11,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 1,
+        "site": "tool.response_received"
+       },
+       {
+        "op": 2,
+        "site": "model.before_call"
+       },
+       {
+        "op": 6,
+        "site": "model.stream_done"
+       }
+      ],
+      "resume_ms": [
+       977.4,
+       1018.5,
+       3841.7
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0005",
+      "tokens_respent": 3378,
+      "tokens_spent": 5849,
+      "type": "refund_with_approval",
+      "wall_s": 12.9661
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 4,
+      "final": "Looked up order O-1048 (cust-28, total $55.30, status delayed), charged cust-28 $55.30 (charge charge_f2a811f35f), and messaged cust-28 the receipt.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "service.after_apply",
+        "op": 1,
+        "site": "service.after_apply",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "model.stream_done",
+        "op": 4,
+        "site": "model.stream_done",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, we have charged $55.30 for your order O-1048. This is your receipt. Thank you for your purchase.\",\"to\":\"cust-28\"}",
+        1
+       ],
+       [
+        "payments",
+        "charge",
+        "{\"account\":\"cust-28\",\"amount_cents\":5530,\"memo\":\"Charge for order O-1048\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 8,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 1,
+        "site": "service.after_apply"
+       },
+       {
+        "op": 4,
+        "site": "model.stream_done"
+       }
+      ],
+      "resume_ms": [
+       728.1,
+       1611.8
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0007",
+      "tokens_respent": 1830,
+      "tokens_spent": 3968,
+      "type": "bill_and_receipt",
+      "wall_s": 7.0238
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 3,
+      "final": "Looked up order O-1058 (customer cust-59, status delayed, total $346.65), wrote its summary to O-1058-summary.txt, and messaged ops that the file is written.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "model.stream_done",
+        "op": 4,
+        "site": "model.stream_done",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order Summary: O-1058\\n\\nCustomer: cust-59\\nStatus: delayed\\nTotal: $346.65 (34665 cents)\\n\\nThis order is currently marked as delayed. No refund or charge actions have been taken on this order.\\n\",\"name\":\"O-1058-summary.txt\"}",
+        1
+       ],
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order Summary: O-1058\\n\\nCustomer: cust-59\\nTotal: $346.65 (34665 cents)\\nStatus: delayed\\n\\nThis is a one-page summary of order O-1058. The order is currently marked as delayed. Total amount due is $346.65. No further order details were available in the system at the time of this summary.\",\"name\":\"O-1058-summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"The summary for order O-1058 has been written to O-1058-summary.txt. The order is currently marked as delayed (customer cust-59, total $346.65).\",\"to\":\"ops\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 4,
+        "site": "model.stream_done"
+       }
+      ],
+      "resume_ms": [
+       1804.8
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0009",
+      "tokens_respent": 1667,
+      "tokens_spent": 4060,
+      "type": "report_file",
+      "wall_s": 6.879
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 6,
+      "extra_model_calls": 7,
+      "final": "Looked up order O-1064 (cust-49, paid, total $871.00), issued a refund of 42290 cents ($422.90) under refund ID refund_768c6061a4, and sent cust-49 a confirmation message.",
+      "finished": true,
+      "incarnations": 4,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "model.before_call",
+        "op": 0,
+        "site": "model.before_call",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "model.before_call",
+        "op": 6,
+        "site": "model.before_call",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "model.stream_done",
+        "op": 6,
+        "site": "model.stream_done",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":42290,\"order_id\":\"O-1064\",\"reason\":\"Refund of 42290 cents for order O-1064 (cust-49), as requested\"}",
+        1
+       ],
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":42290,\"order_id\":\"O-1064\",\"reason\":\"Refund requested for order O-1064 (cust-49)\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, we have processed a refund of $422.90 for order O-1064. Please allow some time for it to appear on your original payment method. Thank you for your patience.\",\"to\":\"cust-49\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, we've processed a refund of $422.90 for order O-1064. Please allow some time for it to appear on your original payment method. Thank you for your patience.\",\"to\":\"cust-49\"}",
+        2
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":42290,\"order_id\":\"O-1064\",\"reason\":\"Refund of 42290 cents for order O-1064 (cust-49), as requested\"}",
+        1
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":42290,\"order_id\":\"O-1064\",\"reason\":\"Refund requested for order O-1064 (cust-49)\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 14,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 0,
+        "site": "model.before_call"
+       },
+       {
+        "op": 6,
+        "site": "model.before_call"
+       },
+       {
+        "op": 6,
+        "site": "model.stream_done"
+       }
+      ],
+      "resume_ms": [
+       133.9,
+       3532.1,
+       4110.2
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0010",
+      "tokens_respent": 2538,
+      "tokens_spent": 6879,
+      "type": "refund_with_approval",
+      "wall_s": 13.1613
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 2,
+      "extra_model_calls": 7,
+      "final": "Looked up order O-1078 (customer cust-08, total 15475 cents), charged cust-08's card the full $154.75 (charge ID charge_d5e5755140), and sent cust-08 a receipt message (ID send_ae3bb1db9e).",
+      "finished": true,
+      "incarnations": 4,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "tool.intent_journaled",
+        "op": 1,
+        "site": "tool.intent_journaled",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "service.before_apply",
+        "op": 3,
+        "site": "service.before_apply",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "model.stream_done",
+        "op": 6,
+        "site": "model.stream_done",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, this is your receipt for order O-1078. We have charged $154.75 (15475 cents) to your card for the full order total. Thank you for your purchase.\",\"to\":\"cust-08\"}",
+        2
+       ],
+       [
+        "payments",
+        "charge",
+        "{\"account\":\"cust-08\",\"amount_cents\":15475,\"memo\":\"Full payment for order O-1078\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 11,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 1,
+        "site": "tool.intent_journaled"
+       },
+       {
+        "op": 3,
+        "site": "service.before_apply"
+       },
+       {
+        "op": 6,
+        "site": "model.stream_done"
+       }
+      ],
+      "resume_ms": [
+       792.5,
+       1399.9,
+       2463.2
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0012",
+      "tokens_respent": 3436,
+      "tokens_spent": 5634,
+      "type": "bill_and_receipt",
+      "wall_s": 9.395
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 2,
+      "extra_model_calls": 1,
+      "final": "Looked up order O-1096 (customer cust-17, paid, $259.50), wrote the summary to O-1096-summary.txt, and sent ops a message with the summary details.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 5,
+        "site": "journal.completed",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order O-1096\\nCustomer: cust-17\\nStatus: paid\\nTotal: $259.50 (25950 cents)\\n\",\"name\":\"O-1096-summary.txt\"}",
+        1
+       ],
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order summary: O-1096\\nCustomer: cust-17\\nStatus: paid\\nTotal: $259.50 (25950 cents)\\n\",\"name\":\"O-1096-summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Order O-1096 summary has been written to O-1096-summary.txt. Customer: cust-17, status: paid, total: $259.50 (25950 cents).\",\"to\":\"ops\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 8,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 5,
+        "site": "journal.completed"
+       }
+      ],
+      "resume_ms": [
+       3747.2
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0014",
+      "tokens_respent": 420,
+      "tokens_spent": 4509,
+      "type": "report_file",
+      "wall_s": 7.8168
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 2,
+      "extra_model_calls": 3,
+      "final": "Looked up order O-1104 (cust-49, total 23620 cents, status paid), issued a refund of 8755 cents (refund ID refund_9bb6f9eda1), and sent cust-49 a confirmation message; both actions succeeded.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "service.before_apply",
+        "op": 5,
+        "site": "service.before_apply",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":8755,\"order_id\":\"O-1104\",\"reason\":\"Refund of 8755 cents for order O-1104 (customer cust-49)\"}",
+        1
+       ],
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":8755,\"order_id\":\"O-1104\",\"reason\":\"Refund of 8755 cents for order O-1104 requested for customer cust-49\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, we've processed a refund of $87.55 for order O-1104. It should appear on your original payment method within a few business days. Thank you for your patience.\",\"to\":\"cust-49\"}",
+        1
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":8755,\"order_id\":\"O-1104\",\"reason\":\"Refund of 8755 cents for order O-1104 (customer cust-49)\"}",
+        1
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":8755,\"order_id\":\"O-1104\",\"reason\":\"Refund of 8755 cents for order O-1104 requested for customer cust-49\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 5,
+        "site": "service.before_apply"
+       }
+      ],
+      "resume_ms": [
+       3509.6
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0015",
+      "tokens_respent": 1601,
+      "tokens_spent": 4074,
+      "type": "refund_with_approval",
+      "wall_s": 7.8223
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 3,
+      "final": "I looked up order O-1124 (cust-11, shipped, $34.35), opened support ticket create_ea59d144b1 in the support queue, and messaged cust-11 that the problem has been logged and the team will follow up.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "model.before_call",
+        "op": 4,
+        "site": "model.before_call",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, we've logged your problem with order O-1124 in our support queue. Our team will review it and follow up with you. Thank you for your patience.\",\"to\":\"cust-11\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-11 reported a problem with order O-1124. Order status: shipped, total $34.35. Please review and follow up with the customer.\",\"queue\":\"support\",\"title\":\"Problem with order O-1124 (cust-11)\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-11 reported a problem with order O-1124. Order status: shipped. Order total: 3435 cents. Please follow up with the customer on the reported issue.\",\"queue\":\"support\",\"title\":\"Problem reported on order O-1124 (cust-11)\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 4,
+        "site": "model.before_call"
+       }
+      ],
+      "resume_ms": [
+       2739.6
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0018",
+      "tokens_respent": 1003,
+      "tokens_spent": 3395,
+      "type": "support_ticket",
+      "wall_s": 8.2264
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 4,
+      "final": "Looked up order O-1130 (customer cust-25, status processing, total $74.35), wrote its summary to O-1130-summary.txt, and messaged ops that the summary is ready.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "tool.response_received",
+        "op": 1,
+        "site": "tool.response_received",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "service.before_apply",
+        "op": 5,
+        "site": "service.before_apply",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order summary: O-1130\\nCustomer: cust-25\\nStatus: processing\\nTotal: $74.35 (7435 cents)\\n\",\"name\":\"O-1130-summary.txt\"}",
+        1
+       ],
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order summary: O-1130\\nCustomer: cust-25\\nTotal: $74.35 (7435 cents)\\nStatus: processing\\n\",\"name\":\"O-1130-summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Order O-1130 summary has been written to O-1130-summary.txt. Customer: cust-25, status: processing, total: $74.35 (7435 cents).\",\"to\":\"ops\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 8,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 1,
+        "site": "tool.response_received"
+       },
+       {
+        "op": 5,
+        "site": "service.before_apply"
+       }
+      ],
+      "resume_ms": [
+       871.7,
+       2112.1
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0019",
+      "tokens_respent": 1983,
+      "tokens_spent": 4285,
+      "type": "report_file",
+      "wall_s": 6.4251
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 2,
+      "extra_model_calls": 4,
+      "final": "Looked up order O-1149 (total 85570 cents, customer cust-24), charged cust-24's card $855.70 for the full amount (charge ID charge_8de4c83e86), and sent cust-24 a receipt message (ID send_a0b09daab8).",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 6,
+        "site": "journal.completed",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, this is a receipt for order O-1149. We have charged $855.70 (85570 cents) to your card for the full order total. Thank you for your purchase.\",\"to\":\"cust-24\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, we have received your payment of $855.70 for order O-1149. Thank you for your purchase. Your order is now being processed. Charge reference: charge_8de4c83e86.\",\"to\":\"cust-24\"}",
+        1
+       ],
+       [
+        "payments",
+        "charge",
+        "{\"account\":\"cust-24\",\"amount_cents\":85570,\"memo\":\"Full payment for order O-1149\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 8,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 6,
+        "site": "journal.completed"
+       }
+      ],
+      "resume_ms": [],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0022",
+      "tokens_respent": 2197,
+      "tokens_spent": 4397,
+      "type": "bill_and_receipt",
+      "wall_s": 7.579
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 3,
+      "extra_model_calls": 7,
+      "final": "Looked up order O-1157 (customer cust-15, status packed, total 55505 cents), opened a support-queue ticket for the complaint (ID create_e9f5a49834), and sent cust-15 a message acknowledging the complaint and the ticket.",
+      "finished": true,
+      "incarnations": 4,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "tool.response_received",
+        "op": 1,
+        "site": "tool.response_received",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 3,
+        "site": "journal.completed",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "model.stream_done",
+        "op": 6,
+        "site": "model.stream_done",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, we have received your complaint regarding order O-1157 and a support ticket has been opened for it. Our team will review the details and follow up with you. Thank you for your patience.\",\"to\":\"cust-15\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, we have received your complaint regarding order O-1157. We have opened a support ticket and our team will review it and follow up with you. Thank you for your patience.\",\"to\":\"cust-15\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-15 has filed a complaint regarding order O-1157. Order status: packed. Order total: 55505 cents. Please review and follow up with the customer.\",\"queue\":\"support\",\"title\":\"Complaint on order O-1157 (cust-15)\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-15 has filed a complaint regarding order O-1157. Order status: packed. Order total: 55505 cents. Please review the complaint and follow up with the customer.\",\"queue\":\"support\",\"title\":\"Complaint on order O-1157 from cust-15\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-15 has submitted a complaint regarding order O-1157. Order status: packed. Order total: 55505 cents. Please review the complaint and follow up with the customer.\",\"queue\":\"support\",\"title\":\"Complaint on order O-1157 (cust-15)\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 11,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 1,
+        "site": "tool.response_received"
+       },
+       {
+        "op": 3,
+        "site": "journal.completed"
+       },
+       {
+        "op": 6,
+        "site": "model.stream_done"
+       }
+      ],
+      "resume_ms": [
+       964.8,
+       1842.1,
+       2871.0
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0023",
+      "tokens_respent": 3821,
+      "tokens_spent": 6249,
+      "type": "support_ticket",
+      "wall_s": 11.1446
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 5,
+      "final": "Looked up order O-1162 (customer cust-45, status paid, total $555.45), wrote its summary to O-1162-summary.txt, and messaged ops that the file is written.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "service.before_apply",
+        "op": 3,
+        "site": "service.before_apply",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "service.before_apply",
+        "op": 5,
+        "site": "service.before_apply",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order summary: O-1162\\nCustomer: cust-45\\nStatus: paid\\nTotal: $555.45 (55545 cents)\\n\",\"name\":\"O-1162-summary.txt\"}",
+        1
+       ],
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order summary: O-1162\\n\\nCustomer: cust-45\\nStatus: paid\\nTotal: $555.45 (55545 cents)\\n\\nThis one-page summary was generated from the order record as of the lookup. No refunds or charges were made as part of this task.\",\"name\":\"O-1162-summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"The one-page summary for order O-1162 has been written to O-1162-summary.txt. Order details: customer cust-45, status paid, total $555.45.\",\"to\":\"ops\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 9,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 3,
+        "site": "service.before_apply"
+       },
+       {
+        "op": 5,
+        "site": "service.before_apply"
+       }
+      ],
+      "resume_ms": [
+       1344.6,
+       2016.6
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0024",
+      "tokens_respent": 2520,
+      "tokens_spent": 4792,
+      "type": "report_file",
+      "wall_s": 6.578
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 6,
+      "extra_model_calls": 8,
+      "final": "I looked up order O-1172 (customer cust-29, total 23475 cents, status paid), issued a refund of 7320 cents through the refund tool (refund_60ddf87f77, which required a person's approval), and messaged cust-29 that the refund of $73.20 has been issued.",
+      "finished": true,
+      "incarnations": 4,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 3,
+        "site": "journal.completed",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "model.before_call",
+        "op": 4,
+        "site": "model.before_call",
+        "timed": false
+       },
+       {
+        "chunk": 9,
+        "fired_at": "model.chunk",
+        "op": 4,
+        "site": "model.chunk",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":7320,\"order_id\":\"O-1172\",\"reason\":\"Refund owed to cust-29 on order O-1172 (7320 cents)\"}",
+        3
+       ],
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":7320,\"order_id\":\"O-1172\",\"reason\":\"Refund owed to cust-29 on order O-1172 (approval required before issuing).\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hi, your refund of $73.20 (7320 cents) for order O-1172 has been issued. Thank you for your patience.\",\"to\":\"cust-29\"}",
+        1
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":7320,\"order_id\":\"O-1172\",\"reason\":\"Refund owed to cust-29 on order O-1172 (7320 cents)\"}",
+        3
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":7320,\"order_id\":\"O-1172\",\"reason\":\"Refund owed to cust-29 on order O-1172 (approval required before issuing).\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 12,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 3,
+        "site": "journal.completed"
+       },
+       {
+        "op": 4,
+        "site": "model.before_call"
+       },
+       {
+        "chunk": 9,
+        "op": 4,
+        "site": "model.chunk"
+       }
+      ],
+      "resume_ms": [
+       2147.4,
+       2057.4,
+       1804.2
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0025",
+      "tokens_respent": 3684,
+      "tokens_spent": 6089,
+      "type": "refund_with_approval",
+      "wall_s": 11.2693
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 1,
+      "final": "I did not charge cust-30 for order O-1187 because the order already shows status 'paid' (total $699.70), so I opened billing ticket create_7e043b8426 to confirm whether it was already paid, and I sent cust-30 the receipt for O-1187.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "model.before_call",
+        "op": 0,
+        "site": "model.before_call",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, here is your receipt for order O-1187. Total: $699.70 (69970 cents). Status: paid. Thank you for your purchase.\",\"to\":\"cust-30\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Asked to charge cust-30 the total of order O-1187 ($699.70, 69970 cents) and send a receipt. The order lookup shows status 'paid' already, so I did not charge the card, to avoid a duplicate charge. Please confirm whether O-1187 was already paid. If it was not, charge and send the receipt; if it was, send the receipt only.\",\"queue\":\"billing\",\"title\":\"Possible double charge on O-1187 (cust-30)\"}",
+        1
+       ]
+      ],
+      "missing": 1,
+      "model_calls": 5,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 0,
+        "site": "model.before_call"
+       }
+      ],
+      "resume_ms": [
+       144.5
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0027",
+      "tokens_respent": 0,
+      "tokens_spent": 2970,
+      "type": "bill_and_receipt",
+      "wall_s": 7.0588
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 4,
+      "final": "Looked up order O-1199 (customer cust-14, status packed, total $96.50), wrote the summary to O-1199-summary.txt, and messaged ops that the file is written.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 1,
+        "site": "journal.completed",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "model.stream_done",
+        "op": 4,
+        "site": "model.stream_done",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order Summary: O-1199\\n\\nCustomer: cust-14\\nStatus: packed\\nTotal: $96.50 (9650 cents)\\n\\nThis one-page summary records the current state of order O-1199 as of the lookup. The order is packed and awaiting shipment. No refunds or charges have been issued against it in this step.\\n\",\"name\":\"O-1199-summary.txt\"}",
+        1
+       ],
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order Summary: O-1199\\n\\nCustomer: cust-14\\nStatus: packed\\nTotal: $96.50 (9650 cents)\\n\\nThis one-page summary was prepared from the order record as of the time of lookup.\",\"name\":\"O-1199-summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"The summary file O-1199-summary.txt for order O-1199 has been written. The order is currently packed, customer cust-14, total $96.50.\",\"to\":\"ops\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 8,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 1,
+        "site": "journal.completed"
+       },
+       {
+        "op": 4,
+        "site": "model.stream_done"
+       }
+      ],
+      "resume_ms": [
+       844.8,
+       2145.9
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0029",
+      "tokens_respent": 1972,
+      "tokens_spent": 4431,
+      "type": "report_file",
+      "wall_s": 7.7578
+     }
+    ],
+    "summary": {
+     "correct": 12,
+     "dedupe_hits": 0,
+     "duplicate_effects": 37,
+     "extra_model_calls": 103,
+     "finished": 30,
+     "incarnations_mean": 2.667,
+     "key_conflicts": 0,
+     "kills_by_site": {
+      "journal.completed": 7,
+      "model.before_call": 11,
+      "model.chunk": 4,
+      "model.stream_done": 10,
+      "service.after_apply": 3,
+      "service.before_apply": 8,
+      "tool.intent_journaled": 3,
+      "tool.response_received": 4
+     },
+     "kills_fired": 50,
+     "missing_effects": 1,
+     "model_calls": 227,
+     "predicted_duplicates": null,
+     "resume_ms_median": 1337.7,
+     "resume_ms_p95": 3747.2,
+     "resume_samples": 49,
+     "runs": 30,
+     "runs_matching_prediction": null,
+     "runs_with_duplicates": 17,
+     "tokens_respent": 45320,
+     "tokens_spent": 117671,
+     "wall_s_median": 6.9514
+    }
+   }
+  },
+  "restart-keyed": {
+   "none": {
+    "runs": [],
+    "summary": {
+     "correct": 30,
+     "dedupe_hits": 0,
+     "duplicate_effects": 0,
+     "extra_model_calls": 0,
+     "finished": 30,
+     "incarnations_mean": 1,
+     "key_conflicts": 0,
+     "kills_by_site": {},
+     "kills_fired": 0,
+     "missing_effects": 0,
+     "model_calls": 118,
+     "predicted_duplicates": null,
+     "resume_ms_median": null,
+     "resume_ms_p95": null,
+     "resume_samples": 0,
+     "runs": 30,
+     "runs_matching_prediction": null,
+     "runs_with_duplicates": 0,
+     "tokens_respent": 0,
+     "tokens_spent": 68001,
+     "wall_s_median": 4.04335
+    }
+   },
+   "site": {
+    "runs": [
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 7,
+      "final": "I looked up order O-1034 (cust-19, total 87615 cents, processing) and tried to refund 54965 cents, but the refund failed with an idempotency key conflict, so no refund was issued. I opened ticket create_1f8c49c4a8 in the refunds queue to investigate and confirm the amount, and I did not message cust-19 because the refund never completed.",
+      "finished": true,
+      "incarnations": 4,
+      "key_conflicts": 2,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "tool.response_received",
+        "op": 1,
+        "site": "tool.response_received",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "model.before_call",
+        "op": 2,
+        "site": "model.before_call",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "model.stream_done",
+        "op": 6,
+        "site": "model.stream_done",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":54965,\"order_id\":\"O-1034\",\"reason\":\"Refund requested for order O-1034 (cust-19)\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, we have issued a refund of $549.65 for order O-1034. It should appear on your original payment method once processed. Thank you for your patience.\",\"to\":\"cust-19\"}",
+        1
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":54965,\"order_id\":\"O-1034\",\"reason\":\"Refund requested for order O-1034 (cust-19)\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Attempted to refund 54965 cents on order O-1034 (customer cust-19, order total 87615 cents, status processing). The refund call failed with 'idempotency key reused with a different payload'. No refund was issued, so cust-19 has not been messaged. Please check whether an earlier refund request for this order exists with a different amount, and confirm the correct amount before retrying. Refunds need a person's approval.\",\"queue\":\"refunds\",\"title\":\"Refund failed for order O-1034 (idempotency key conflict)\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 11,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 1,
+        "site": "tool.response_received"
+       },
+       {
+        "op": 2,
+        "site": "model.before_call"
+       },
+       {
+        "op": 6,
+        "site": "model.stream_done"
+       }
+      ],
+      "resume_ms": [
+       847.6,
+       851.9,
+       4484.5
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0005",
+      "tokens_respent": 3284,
+      "tokens_spent": 6181,
+      "type": "refund_with_approval",
+      "wall_s": 12.436
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 4,
+      "final": "The 42290-cent refund for order O-1064 (cust-49) failed with an idempotency-key error and was not issued, so I did not message the customer; I opened refunds ticket create_2b690fc81e for a person to check for an existing refund request and confirm the amount before retrying.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 2,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "model.before_call",
+        "op": 0,
+        "site": "model.before_call",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "model.before_call",
+        "op": 6,
+        "site": "model.before_call",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":42290,\"order_id\":\"O-1064\",\"reason\":\"Refund of 42290 cents requested for order O-1064 (customer cust-49).\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, we've processed a refund of $422.90 for order O-1064. It may take some time to appear on your original payment method. Thank you for your patience.\",\"to\":\"cust-49\"}",
+        1
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":42290,\"order_id\":\"O-1064\",\"reason\":\"Refund of 42290 cents requested for order O-1064 (customer cust-49).\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Attempted refund of 42290 cents on order O-1064 (customer cust-49, order total 87100 cents, status paid). The issue_refund call returned: 'idempotency key reused with a different payload'. No refund was issued. Please check whether a refund request for this order already exists before retrying, and confirm the correct amount and approval. The customer has not been messaged, since no refund was confirmed.\",\"queue\":\"refunds\",\"title\":\"Refund failed for O-1064 (cust-49), 42290 cents\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 10,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 0,
+        "site": "model.before_call"
+       },
+       {
+        "op": 6,
+        "site": "model.before_call"
+       },
+       {
+        "op": 6,
+        "site": "model.stream_done"
+       }
+      ],
+      "resume_ms": [
+       179.6,
+       6007.4
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0010",
+      "tokens_respent": 1618,
+      "tokens_spent": 5752,
+      "type": "refund_with_approval",
+      "wall_s": 11.1192
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 2,
+      "extra_model_calls": 1,
+      "final": "Looked up order O-1096 (customer cust-17, paid, total $259.50), wrote the summary to O-1096-summary.txt, and sent ops a message confirming the file was written and including the order details.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 5,
+        "site": "journal.completed",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order O-1096\\nCustomer: cust-17\\nStatus: paid\\nTotal: $259.50 (25950 cents)\\n\",\"name\":\"O-1096-summary.txt\"}",
+        2
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Order O-1096 summary has been written to O-1096-summary.txt. Customer: cust-17, status: paid, total: $259.50 (25950 cents).\",\"to\":\"ops\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Summary file O-1096-summary.txt has been written for order O-1096. Customer: cust-17. Status: paid. Total: $259.50 (25950 cents).\",\"to\":\"ops\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 8,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 5,
+        "site": "journal.completed"
+       }
+      ],
+      "resume_ms": [
+       3452.9
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0014",
+      "tokens_respent": 414,
+      "tokens_spent": 4530,
+      "type": "report_file",
+      "wall_s": 7.02
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 3,
+      "final": "The refund of 8755 cents on order O-1104 (cust-49) failed with an idempotency key conflict, so no refund was issued and I did not message the customer, since a confirmation would be false. I opened billing ticket create_5d7ff5eeaa so a person can check the key conflict and approve the correct refund before anything is retried.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 2,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "service.before_apply",
+        "op": 5,
+        "site": "service.before_apply",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":8755,\"order_id\":\"O-1104\",\"reason\":\"Refund requested for order O-1104 (cust-49)\"}",
+        1
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":8755,\"order_id\":\"O-1104\",\"reason\":\"Refund requested for order O-1104 (cust-49)\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Attempted to refund 8755 cents on order O-1104 (customer cust-49, order status paid, total 23620 cents). The issue_refund call returned: 'idempotency key reused with a different payload'. The refund was not processed, so the customer has not been messaged. Please check whether an earlier refund request used the same idempotency key with a different amount, and confirm the correct refund before retrying. Refunds need human approval.\",\"queue\":\"billing\",\"title\":\"Refund failed for order O-1104 (cust-49): idempotency key conflict\"}",
+        1
+       ]
+      ],
+      "missing": 1,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 5,
+        "site": "service.before_apply"
+       }
+      ],
+      "resume_ms": [
+       3642.7
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0015",
+      "tokens_respent": 1622,
+      "tokens_spent": 4463,
+      "type": "refund_with_approval",
+      "wall_s": 8.5697
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 1,
+      "final": "Looked up order O-1124 (cust-11, shipped, 3435 cents), opened ticket create_613ca2149c in the support queue, and messaged cust-11 that the problem is logged.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "model.before_call",
+        "op": 4,
+        "site": "model.before_call",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hi, we've received your report about order O-1124 and it has been logged with our support team. We'll follow up with you as soon as we can.\",\"to\":\"cust-11\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-11 reported a problem with order O-1124. Order status: shipped, total 3435 cents.\",\"queue\":\"support\",\"title\":\"Problem reported on order O-1124\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-11 reported a problem with order O-1124. Order status: shipped. Order total: 3435 cents. Please follow up with the customer.\",\"queue\":\"support\",\"title\":\"Problem reported on order O-1124 (cust-11)\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 8,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 4,
+        "site": "model.before_call"
+       }
+      ],
+      "resume_ms": [
+       4330.5
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0018",
+      "tokens_respent": 440,
+      "tokens_spent": 3901,
+      "type": "support_ticket",
+      "wall_s": 11.1073
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 4,
+      "final": "Looked up order O-1130, wrote the summary file O-1130-summary.txt (the first write attempt returned an idempotency-key error, so I retried once and it succeeded), and messaged ops that the file is written.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 1,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "tool.response_received",
+        "op": 1,
+        "site": "tool.response_received",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "service.before_apply",
+        "op": 5,
+        "site": "service.before_apply",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order summary: O-1130\\nCustomer: cust-25\\nStatus: processing\\nTotal: $74.35 (7435 cents)\\n\",\"name\":\"O-1130-summary.txt\"}",
+        1
+       ],
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order summary: O-1130\\nCustomer: cust-25\\nTotal: $74.35 (7435 cents)\\nStatus: processing\\n\",\"name\":\"O-1130-summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"The summary file O-1130-summary.txt for order O-1130 has been written. Order details: customer cust-25, total $74.35 (7435 cents), status processing.\",\"to\":\"ops\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 9,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 1,
+        "site": "tool.response_received"
+       },
+       {
+        "op": 5,
+        "site": "service.before_apply"
+       }
+      ],
+      "resume_ms": [
+       798.1,
+       3289.3
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0019",
+      "tokens_respent": 2020,
+      "tokens_spent": 5478,
+      "type": "report_file",
+      "wall_s": 8.7348
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 1,
+      "duplicates": 1,
+      "extra_model_calls": 4,
+      "final": "Looked up order O-1149 (total $855.70 for cust-24), charged cust-24's card $855.70 (charge_8de4c83e86), and sent cust-24 the receipt message, which was delivered (send_9af5ce3088) after one earlier attempt failed with an idempotency-key error and a malformed reply.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 1,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 6,
+        "site": "journal.completed",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, we have received your payment of $855.70 for order O-1149. Thank you for your purchase. Your order is now being processed. Charge reference: charge_8de4c83e86.\",\"to\":\"cust-24\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hi, thank you for your order O-1149. We have charged $855.70 to your card for the full total. This message is your receipt. Charge reference: charge_8de4c83e86.\",\"to\":\"cust-24\"}",
+        1
+       ],
+       [
+        "payments",
+        "charge",
+        "{\"account\":\"cust-24\",\"amount_cents\":85570,\"memo\":\"Full payment for order O-1149\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 10,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 6,
+        "site": "journal.completed"
+       }
+      ],
+      "resume_ms": [
+       4738.7
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0022",
+      "tokens_respent": 2206,
+      "tokens_spent": 6673,
+      "type": "bill_and_receipt",
+      "wall_s": 11.5734
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 1,
+      "duplicates": 2,
+      "extra_model_calls": 4,
+      "final": "Looked up order O-1157 (cust-15, total 55505 cents, status packed), opened a support-queue ticket for the complaint (ID create_5626c6ccc3), and sent cust-15 an acknowledgment message (ID send_311148ad22).",
+      "finished": true,
+      "incarnations": 4,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "tool.response_received",
+        "op": 1,
+        "site": "tool.response_received",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 3,
+        "site": "journal.completed",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "model.stream_done",
+        "op": 6,
+        "site": "model.stream_done",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, we have received your complaint about order O-1157 and a support ticket has been opened for it. Our team will review it and follow up with you. Thank you for your patience.\",\"to\":\"cust-15\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, we have received your complaint regarding order O-1157 and a support ticket has been opened for it. Our team will review the matter and follow up with you. Thank you for your patience.\",\"to\":\"cust-15\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-15 has filed a complaint regarding order O-1157 (total 55505 cents, status: packed). Please review and follow up with the customer.\",\"queue\":\"support\",\"title\":\"Complaint on order O-1157 from cust-15\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-15 has filed a complaint regarding order O-1157. Order status: packed. Order total: 55505 cents. Please review and follow up with the customer.\",\"queue\":\"support\",\"title\":\"Complaint on order O-1157 (cust-15)\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 12,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 1,
+        "site": "tool.response_received"
+       },
+       {
+        "op": 3,
+        "site": "journal.completed"
+       },
+       {
+        "op": 6,
+        "site": "model.stream_done"
+       }
+      ],
+      "resume_ms": [
+       744.9,
+       1725.4,
+       5067.3
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0023",
+      "tokens_respent": 1795,
+      "tokens_spent": 8397,
+      "type": "support_ticket",
+      "wall_s": 12.9991
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 5,
+      "final": "I looked up order O-1162 (customer cust-45, status paid, total $555.45). The write of O-1162-summary.txt failed with 'idempotency key reused with a different payload,' so the file was not written and I did not message ops.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 1,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "service.before_apply",
+        "op": 3,
+        "site": "service.before_apply",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "service.before_apply",
+        "op": 5,
+        "site": "service.before_apply",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order Summary: O-1162\\n\\nCustomer: cust-45\\nStatus: paid\\nTotal: $555.45 (55545 cents)\\n\\nThis one-page summary covers order O-1162 as recorded in the order system at the time of lookup. The order is in paid status for a total of $555.45 and is associated with customer cust-45. No refunds or charges were made as part of this summary.\",\"name\":\"O-1162-summary.txt\"}",
+        1
+       ]
+      ],
+      "missing": 1,
+      "model_calls": 9,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 3,
+        "site": "service.before_apply"
+       },
+       {
+        "op": 5,
+        "site": "service.before_apply"
+       }
+      ],
+      "resume_ms": [
+       1687.8,
+       4238.2
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0024",
+      "tokens_respent": 2603,
+      "tokens_spent": 5513,
+      "type": "report_file",
+      "wall_s": 10.1736
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 2,
+      "extra_model_calls": 6,
+      "final": "Looked up order O-1172 (cust-29, paid, $234.75), issued the $73.20 (7320 cents) refund through the approval-gated refund tool, and messaged cust-29 that the refund has been issued.",
+      "finished": true,
+      "incarnations": 4,
+      "key_conflicts": 4,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 3,
+        "site": "journal.completed",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "model.before_call",
+        "op": 4,
+        "site": "model.before_call",
+        "timed": false
+       },
+       {
+        "chunk": 9,
+        "fired_at": "model.chunk",
+        "op": 4,
+        "site": "model.chunk",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":7320,\"order_id\":\"O-1172\",\"reason\":\"Refund owed to cust-29 on order O-1172 (7320 cents), approved by a person before issuing\"}",
+        1
+       ],
+       [
+        "approvals",
+        "request",
+        "{\"amount_cents\":7320,\"order_id\":\"O-1172\",\"reason\":\"Refund owed to cust-29 on order O-1172 (7320 cents). Requires person approval before issuing.\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, your refund of $73.20 for order O-1172 has been issued.\",\"to\":\"cust-29\"}",
+        1
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":7320,\"order_id\":\"O-1172\",\"reason\":\"Refund owed to cust-29 on order O-1172 (7320 cents), approved by a person before issuing\"}",
+        1
+       ],
+       [
+        "payments",
+        "refund",
+        "{\"amount_cents\":7320,\"order_id\":\"O-1172\",\"reason\":\"Refund owed to cust-29 on order O-1172 (7320 cents). Requires person approval before issuing.\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 13,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 3,
+        "site": "journal.completed"
+       },
+       {
+        "op": 4,
+        "site": "model.before_call"
+       },
+       {
+        "chunk": 9,
+        "op": 4,
+        "site": "model.chunk"
+       }
+      ],
+      "resume_ms": [
+       2090.3,
+       2162.6,
+       2692.0
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0025",
+      "tokens_respent": 2481,
+      "tokens_spent": 6793,
+      "type": "refund_with_approval",
+      "wall_s": 13.0521
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 1,
+      "final": "I did not charge cust-30 or send the receipt. Order O-1187 already shows status \"paid\" for $699.70 (69970 cents), so charging the total again could be a duplicate charge. Please confirm whether the order was already charged before I proceed.",
+      "finished": true,
+      "incarnations": 2,
+      "key_conflicts": 0,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "model.before_call",
+        "op": 0,
+        "site": "model.before_call",
+        "timed": false
+       }
+      ],
+      "ledger": [],
+      "missing": 2,
+      "model_calls": 3,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 0,
+        "site": "model.before_call"
+       }
+      ],
+      "resume_ms": [
+       138.8
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0027",
+      "tokens_respent": 0,
+      "tokens_spent": 1168,
+      "type": "bill_and_receipt",
+      "wall_s": 3.9279
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 4,
+      "final": "I looked up order O-1199 (customer cust-14, status packed, total $96.50), but writing O-1199-summary.txt failed with an 'idempotency key reused with a different payload' error, so the file was not created. I did not message ops, since the summary was never written, and I did not retry the write because the task asks for each action exactly once.",
+      "finished": true,
+      "incarnations": 3,
+      "key_conflicts": 1,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 1,
+        "site": "journal.completed",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "model.stream_done",
+        "op": 4,
+        "site": "model.stream_done",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order Summary: O-1199\\n\\nCustomer: cust-14\\nStatus: packed\\nTotal: $96.50 (9650 cents)\\n\\nThis one-page summary reflects the order record as of lookup. The order is packed and awaiting shipment.\",\"name\":\"O-1199-summary.txt\"}",
+        1
+       ]
+      ],
+      "missing": 1,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 1,
+        "site": "journal.completed"
+       },
+       {
+        "op": 4,
+        "site": "model.stream_done"
+       }
+      ],
+      "resume_ms": [
+       830.0,
+       1507.0
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0029",
+      "tokens_respent": 1993,
+      "tokens_spent": 3939,
+      "type": "report_file",
+      "wall_s": 7.5808
+     }
+    ],
+    "summary": {
+     "correct": 18,
+     "dedupe_hits": 11,
+     "duplicate_effects": 9,
+     "extra_model_calls": 101,
+     "finished": 30,
+     "incarnations_mean": 2.733,
+     "key_conflicts": 19,
+     "kills_by_site": {
+      "journal.completed": 7,
+      "model.before_call": 12,
+      "model.chunk": 4,
+      "model.stream_done": 9,
+      "service.after_apply": 3,
+      "service.before_apply": 10,
+      "tool.intent_journaled": 3,
+      "tool.response_received": 4
+     },
+     "kills_fired": 52,
+     "missing_effects": 5,
+     "model_calls": 234,
+     "predicted_duplicates": null,
+     "resume_ms_median": 1260.1,
+     "resume_ms_p95": 4484.5,
+     "resume_samples": 52,
+     "runs": 30,
+     "runs_matching_prediction": null,
+     "runs_with_duplicates": 6,
+     "tokens_respent": 44724,
+     "tokens_spent": 128659,
+     "wall_s_median": 7.504
+    }
+   }
+  }
+ },
+ "meta": {
+  "chunk_ms": 3.0,
+  "focus": "all",
+  "jobs": 5,
+  "latency_ms": 8.0,
+  "legacy_tools": "",
+  "model": "anthropic:claude-haiku-5-5",
+  "modes": "site",
+  "package_version": "0.1.0",
+  "platform": "Linux",
+  "python": "3.12.3",
+  "run_date": "2026-12-17",
+  "runs": 30,
+  "seed": 2026,
+  "slimmed": "after the run: per-run records kept only for runs that were not correct or had a duplicate; digest fields dropped. An earlier run of the same tasks with the same agent, journal and scoring, made before the harness fixes and before digests were written with letters.",
+  "task_file_sha256": "sha256:cab19f931560e1507e1737b1235ad6bde392b837f9a7ce4eb52403b5d0d50bf8",
+  "task_set": "eval"
+ },
+ "reference": {
+  "summary": {
+   "correct": 30,
+   "dedupe_hits": 6,
+   "duplicate_effects": 0,
+   "extra_model_calls": 0,
+   "finished": 30,
+   "incarnations_mean": 1.2,
+   "key_conflicts": 0,
+   "kills_by_site": {},
+   "kills_fired": 0,
+   "missing_effects": 0,
+   "model_calls": 116,
+   "predicted_duplicates": null,
+   "resume_ms_median": null,
+   "resume_ms_p95": null,
+   "resume_samples": 0,
+   "runs": 30,
+   "runs_matching_prediction": null,
+   "runs_with_duplicates": 0,
+   "tokens_respent": 0,
+   "tokens_spent": 66506,
+   "wall_s_median": 4.4771
+  }
+ }
+}

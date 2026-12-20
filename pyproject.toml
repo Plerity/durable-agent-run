@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "durable-agent-run"
+version = "0.1.0"
+description = "Agent runs that survive a crash with every side effect applied once: a SQLite journal and a Temporal version of one agent, and a chaos harness that SIGKILLs real worker processes."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Plerity, Inc." }]
+requires-python = ">=3.10"
+keywords = ["llm", "agents", "durable-execution", "idempotency", "chaos-testing", "temporal", "workflows"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Testing",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+temporal = ["temporalio>=1.38,<2"]
+test = ["pytest>=7"]
+
+[project.scripts]
+durable-agent-run = "durable_agent_run.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Plerity/durable-agent-run"
+Issues = "https://github.com/Plerity/durable-agent-run/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+durable_agent_run = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.mypy]
+strict = true
+python_version = "3.10"

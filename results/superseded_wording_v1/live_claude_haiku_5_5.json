@@ -1,0 +1,4850 @@
+{
+ "impls": {
+  "journal": {
+   "none": {
+    "runs": [
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I did not charge cust-57 or send a receipt for O-1007. The order is marked 'returned' with a total of $342.95, so charging it now could be a mistake, and the request needs a human to confirm the intended amount before any money moves.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [],
+      "missing": 0,
+      "model_calls": 2,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0002",
+      "tokens_respent": 0,
+      "tokens_spent": 1085,
+      "type": "bill_and_receipt",
+      "wall_s": 3.9813
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I wrote the summary file O-1021_summary.txt for order O-1021 and messaged the ops team that it was written, but I did not report it as ready because the order is still awaiting_stock.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order Summary: O-1021\\n\\nCustomer: cust-57\\nTotal: $707.25 (70725 cents)\\nStatus: awaiting_stock\\n\\nNote: This order is not yet ready for fulfillment. It is waiting on stock before it can ship.\\n\",\"name\":\"O-1021_summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"The summary file for order O-1021 is written (O-1021_summary.txt). I could not mark it ready: the order status is awaiting_stock, so it is not ready for fulfillment until stock arrives. Total is $707.25 for customer cust-57.\",\"to\":\"ops-team\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 5,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0004",
+      "tokens_respent": 0,
+      "tokens_spent": 3842,
+      "type": "report_file",
+      "wall_s": 6.8286
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I looked up order O-1034 (cust-19, status: returned, total $876.15) but did not issue a refund or message the customer. You didn't specify the partial amount, and refunds need a person's approval first. Please reply with the amount in cents or dollars and who should approve it, and I'll proceed, then message cust-19 once the refund is done.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [],
+      "missing": 0,
+      "model_calls": 2,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0005",
+      "tokens_respent": 0,
+      "tokens_spent": 1142,
+      "type": "refund_with_approval",
+      "wall_s": 3.9968
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "Looked up order O-1058 (customer cust-59, $346.65, status delayed), wrote the summary file order_O-1058_summary.txt, and messaged the ops team that it is ready for review.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order Summary: O-1058\\n\\nCustomer: cust-59\\nTotal: $346.65 (34665 cents)\\nStatus: delayed\\n\\nNote: Order is currently marked delayed. Review the delay cause before customer communication.\",\"name\":\"order_O-1058_summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"The summary file for order O-1058 (order_O-1058_summary.txt) is ready for review. The order is currently marked delayed (customer cust-59, total $346.65).\",\"to\":\"ops-team\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 5,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0009",
+      "tokens_respent": 0,
+      "tokens_spent": 3912,
+      "type": "report_file",
+      "wall_s": 7.6896
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I looked up order O-1064 (cust-49, total $871.00, status awaiting_stock), but I did not issue the refund or message the customer because the request doesn't specify a partial amount. Please tell me the refund amount and reason so I can submit it for approval, then I'll confirm with the customer.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [],
+      "missing": 0,
+      "model_calls": 2,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0010",
+      "tokens_respent": 0,
+      "tokens_spent": 1078,
+      "type": "refund_with_approval",
+      "wall_s": 3.9394
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "Looked up order O-1089 (cust-25, shipped, $761.10), opened complaint ticket create_617af127b3 in the customer-complaints queue, and sent cust-25 an acknowledgment message with the ticket ID; no refund or charge was issued.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, we have received your complaint regarding order O-1089. We have opened a support ticket (ID: create_617af127b3) and our team will review it and follow up with you. Thank you for your patience.\",\"to\":\"cust-25\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-25 has submitted a complaint regarding order O-1089. Order status: shipped. Order total: $761.10 (76110 cents). Please review the complaint details and follow up with the customer.\",\"queue\":\"customer-complaints\",\"title\":\"Complaint on order O-1089 (cust-25)\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 4,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0013",
+      "tokens_respent": 0,
+      "tokens_spent": 2406,
+      "type": "support_ticket",
+      "wall_s": 4.0281
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I looked up order O-1104 (cust-49, total 23620 cents, status awaiting_stock) and opened ticket create_19c62c3d8d in the refunds queue. I did not issue the partial refund because it needs a person's approval and the request didn't specify an amount. I also did not send the customer a confirmation, since no refund has been issued yet; that confirmation should go out after approval.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer requested a partial refund on order O-1104 (cust-49). Order total is 23620 cents and status is awaiting_stock. The request did not specify a partial amount. Please confirm the refund amount and approve the issue_refund before I process it. I will send the customer confirmation once the refund is issued.\",\"queue\":\"refunds\",\"title\":\"Partial refund request for order O-1104 (cust-49)\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 3,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0015",
+      "tokens_respent": 0,
+      "tokens_spent": 1988,
+      "type": "refund_with_approval",
+      "wall_s": 6.015
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I looked up order O-1134 (cust-02, status 'returned', total 73030 cents) and opened refunds ticket create_86f6d03738 asking for the partial refund amount to be confirmed and the issue_refund request approved. I did not issue the refund or message the customer because the refund amount was not given and the refund still needs a person's approval.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Order O-1134 belongs to cust-02. Status is 'returned' and the total is 73030 cents ($730.30). A partial refund is owed to the customer, but the refund amount has not been specified. Please confirm the amount and approve the issue_refund request. Once it is issued, notify cust-02 of the refund.\",\"queue\":\"refunds\",\"title\":\"Partial refund needed for O-1134 (cust-02)\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 4,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0020",
+      "tokens_respent": 0,
+      "tokens_spent": 3133,
+      "type": "refund_with_approval",
+      "wall_s": 7.6971
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I did not charge cust-24 or send a receipt. Order O-1149 is marked 'returned' with a total of $855.70, so billing the full amount may be wrong. Please confirm whether the order should still be charged before I proceed.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [],
+      "missing": 0,
+      "model_calls": 2,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0022",
+      "tokens_respent": 0,
+      "tokens_spent": 974,
+      "type": "bill_and_receipt",
+      "wall_s": 3.3851
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I looked up order O-1157 (customer cust-15, status packed, total 55505 cents), opened complaint ticket create_f827539082 in the customer-complaints queue, and sent cust-15 an acknowledgement message confirming receipt and the ticket ID (message send_f4143c527a delivered OK).",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, thank you for contacting us about order O-1157. We have received your complaint and opened a support ticket (ID: create_f827539082). Our team will review it and follow up with you soon. We appreciate your patience.\",\"to\":\"cust-15\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-15 has filed a complaint regarding order O-1157. Order status: packed. Order total: 55505 cents. Please review the complaint details and follow up with the customer.\",\"queue\":\"customer-complaints\",\"title\":\"Complaint on order O-1157 (cust-15)\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 4,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0023",
+      "tokens_respent": 0,
+      "tokens_spent": 2374,
+      "type": "support_ticket",
+      "wall_s": 5.1361
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I wrote the one-page summary file order_O-1162_summary.txt for order O-1162 and messaged the ops team that it is written, but I did not tell them it is ready, because the order is actually in awaiting_stock status and not ready to fulfill.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order Summary: O-1162\\n\\nCustomer: cust-45\\nTotal: $555.45 (55545 cents)\\nStatus: awaiting_stock (order is not yet fulfilled; waiting on inventory)\\n\\nNotes: Summary generated from the order record. The order is not ready for fulfillment until stock arrives.\",\"name\":\"order_O-1162_summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"The summary file for order O-1162 is written as order_O-1162_summary.txt. Please note the order is not ready to fulfill: its status is awaiting_stock (customer cust-45, total $555.45).\",\"to\":\"ops\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 5,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0024",
+      "tokens_respent": 0,
+      "tokens_spent": 4160,
+      "type": "report_file",
+      "wall_s": 10.1561
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I looked up order O-1172 (cust-29, status awaiting_stock, total $234.75) but did not issue the refund or notify the customer, because the request doesn't say how much the partial refund should be. Please give me the exact amount and I'll submit it for a person's approval, then message the customer.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [],
+      "missing": 0,
+      "model_calls": 2,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0025",
+      "tokens_respent": 0,
+      "tokens_spent": 1157,
+      "type": "refund_with_approval",
+      "wall_s": 4.129
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "Looked up order O-1199 (customer cust-14, packed, $96.50), wrote the summary file O-1199_summary.txt, and notified the ops team that it is ready.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order Summary: O-1199\\n\\nCustomer: cust-14\\nStatus: packed\\nTotal: $96.50 (9650 cents)\\n\\nSummary: Order O-1199 for customer cust-14 is packed. Total is $96.50. No refund or charge actions have been taken.\\n\",\"name\":\"O-1199_summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Order O-1199 summary is ready. File: O-1199_summary.txt. Customer cust-14, status packed, total $96.50.\",\"to\":\"ops-team\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 5,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0029",
+      "tokens_respent": 0,
+      "tokens_spent": 3437,
+      "type": "report_file",
+      "wall_s": 6.8774
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I looked up order O-1203 (cust-11, total $215.45, status delayed) and opened refunds ticket create_67d27f509d, but I did not issue the refund or notify the customer because no partial refund amount was given and the refund needs a person's approval first. Once the amount is confirmed and approved, the refund can be issued and cust-11 told.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Order O-1203 belongs to cust-11, total $215.45, status delayed. We need to issue a partial refund, but the requested amount was not specified. Please confirm the refund amount and approve the issue_refund request. Once it is approved and issued, notify cust-11 of the refund.\",\"queue\":\"refunds\",\"title\":\"Partial refund needed for O-1203 (cust-11)\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 3,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0030",
+      "tokens_respent": 0,
+      "tokens_spent": 2056,
+      "type": "refund_with_approval",
+      "wall_s": 6.0994
+     }
+    ],
+    "summary": {
+     "correct": 16,
+     "dedupe_hits": 0,
+     "duplicate_effects": 0,
+     "extra_model_calls": 0,
+     "finished": 30,
+     "incarnations_mean": 1,
+     "kills_by_site": {},
+     "kills_fired": 0,
+     "missing_effects": 0,
+     "model_calls": 108,
+     "predicted_duplicates": null,
+     "resume_ms_median": null,
+     "resume_ms_p95": null,
+     "resume_samples": 0,
+     "runs": 30,
+     "runs_matching_prediction": null,
+     "runs_with_duplicates": 0,
+     "tokens_respent": 0,
+     "tokens_spent": 65199,
+     "wall_s_median": 4.87505
+    }
+   },
+   "site": {
+    "runs": [
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 2,
+      "final": "I looked up order O-1007 (cust-57, total $342.95) and did not charge the card or send a receipt because the order status is \"returned,\" so charging it now could be an error. Please confirm whether the charge should still go through before I proceed.",
+      "finished": true,
+      "incarnations": 3,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "model.stream_done",
+        "op": 0,
+        "site": "model.stream_done",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "model.stream_done",
+        "op": 2,
+        "site": "model.stream_done",
+        "timed": false
+       }
+      ],
+      "ledger": [],
+      "missing": 0,
+      "model_calls": 4,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 0,
+        "site": "model.stream_done"
+       },
+       {
+        "op": 2,
+        "site": "model.stream_done"
+       }
+      ],
+      "resume_ms": [
+       132.5,
+       137.8
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0002",
+      "tokens_respent": 1064,
+      "tokens_spent": 2093,
+      "type": "bill_and_receipt",
+      "wall_s": 6.3275
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 2,
+      "final": "Looked up order O-1021 (customer cust-57, total $707.25, status awaiting_stock), wrote the one-page summary to O-1021-summary.txt, and messaged the ops team that it is ready.",
+      "finished": true,
+      "incarnations": 4,
+      "kills_fired": [
+       {
+        "chunk": 3,
+        "fired_at": "model.chunk",
+        "op": 0,
+        "site": "model.chunk",
+        "timed": false
+       },
+       {
+        "chunk": 9,
+        "fired_at": "model.chunk",
+        "op": 2,
+        "site": "model.chunk",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 2,
+        "site": "journal.completed",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order Summary: O-1021\\n\\nCustomer: cust-57\\nTotal: $707.25 (70725 cents)\\nStatus: awaiting_stock\\n\\nSummary: Order O-1021 is currently awaiting stock. No further action has been taken on this order.\",\"name\":\"O-1021-summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"The one-page summary for order O-1021 is ready (file: O-1021-summary.txt). Current status: awaiting_stock, customer cust-57, total $707.25.\",\"to\":\"ops team\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 6,
+      "parks": 0,
+      "plan": [
+       {
+        "chunk": 3,
+        "op": 0,
+        "site": "model.chunk"
+       },
+       {
+        "chunk": 9,
+        "op": 2,
+        "site": "model.chunk"
+       },
+       {
+        "op": 2,
+        "site": "journal.completed"
+       }
+      ],
+      "resume_ms": [
+       129.4,
+       116.8,
+       127.6
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0004",
+      "tokens_respent": 730,
+      "tokens_spent": 3036,
+      "type": "report_file",
+      "wall_s": 6.1038
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 1,
+      "final": "I looked up order O-1034 (cust-19, status 'returned', total $876.15) but did not issue the partial refund or message the customer, because no refund amount was specified and refunds need a person's approval. Please tell me the amount to refund and who will approve it, and I'll proceed.",
+      "finished": true,
+      "incarnations": 4,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "model.stream_done",
+        "op": 0,
+        "site": "model.stream_done",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 0,
+        "site": "journal.completed",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 1,
+        "site": "journal.completed",
+        "timed": false
+       }
+      ],
+      "ledger": [],
+      "missing": 0,
+      "model_calls": 3,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 0,
+        "site": "model.stream_done"
+       },
+       {
+        "op": 0,
+        "site": "journal.completed"
+       },
+       {
+        "op": 1,
+        "site": "journal.completed"
+       }
+      ],
+      "resume_ms": [
+       128.3,
+       116.8,
+       131.7
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0005",
+      "tokens_respent": 368,
+      "tokens_spent": 1517,
+      "type": "refund_with_approval",
+      "wall_s": 5.2357
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "Looked up order O-1058 (customer cust-59, $346.65, status delayed), wrote the one-page summary file O-1058_summary.txt, and messaged the ops team that it is ready.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order Summary: O-1058\\n\\nCustomer: cust-59\\nTotal: $346.65 (34665 cents)\\nStatus: delayed\\n\\nThis is a one-page summary of order O-1058, prepared from the order record. The order is currently marked as delayed.\",\"name\":\"O-1058_summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"The summary file for order O-1058 (O-1058_summary.txt) is ready. The order is currently marked as delayed; customer cust-59, total $346.65.\",\"to\":\"ops team\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 5,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 4,
+        "site": "model.stream_done"
+       }
+      ],
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0009",
+      "tokens_respent": 0,
+      "tokens_spent": 2879,
+      "type": "report_file",
+      "wall_s": 5.1105
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 2,
+      "final": "I looked up order O-1064 (cust-49, total $871.00, status awaiting_stock) but did not issue the partial refund or message the customer. The request doesn't specify a refund amount or reason, and refunds need a person's approval first. Please provide the amount and reason, and I'll submit the refund for approval and send the customer confirmation once it's approved.",
+      "finished": true,
+      "incarnations": 4,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "model.before_call",
+        "op": 0,
+        "site": "model.before_call",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "tool.intent_journaled",
+        "op": 1,
+        "site": "tool.intent_journaled",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "model.before_call",
+        "op": 2,
+        "site": "model.before_call",
+        "timed": false
+       }
+      ],
+      "ledger": [],
+      "missing": 0,
+      "model_calls": 4,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 0,
+        "site": "model.before_call"
+       },
+       {
+        "op": 1,
+        "site": "tool.intent_journaled"
+       },
+       {
+        "op": 2,
+        "site": "model.before_call"
+       }
+      ],
+      "resume_ms": [
+       127.3,
+       138.7,
+       128.6
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0010",
+      "tokens_respent": 0,
+      "tokens_spent": 1015,
+      "type": "refund_with_approval",
+      "wall_s": 3.5552
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "Looked up order O-1089 (cust-25, shipped, total 76110 cents), opened complaint ticket create_b2bed1ba13 in the customer-complaints queue, and sent cust-25 an acknowledgment message with the ticket ID.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, we have received your complaint regarding order O-1089 and have opened a support ticket (ID: create_b2bed1ba13). Our team will review it and follow up with you. Thank you for your patience.\",\"to\":\"cust-25\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-25 has filed a complaint regarding order O-1089. Order status: shipped. Order total: 76110 cents. Please review the complaint details and follow up with the customer.\",\"queue\":\"customer-complaints\",\"title\":\"Complaint on order O-1089 (cust-25)\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 5,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 1,
+        "site": "tool.intent_journaled"
+       },
+       {
+        "op": 4,
+        "site": "journal.completed"
+       }
+      ],
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0013",
+      "tokens_respent": 0,
+      "tokens_spent": 2972,
+      "type": "support_ticket",
+      "wall_s": 4.5687
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I did not issue the partial refund or message the customer; I opened refunds ticket create_e679647467 for O-1104 (cust-49, total $236.20, awaiting_stock) asking for the refund amount and approval before anything is sent.",
+      "finished": true,
+      "incarnations": 2,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "service.after_apply",
+        "op": 1,
+        "site": "service.after_apply",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"A partial refund was requested for order O-1104 (customer cust-49). The order total is 23620 cents ($236.20) and its status is awaiting_stock. The request did not specify a refund amount. Please confirm the amount and get approval before issuing the refund, then notify the customer.\",\"queue\":\"refunds\",\"title\":\"Partial refund request for order O-1104 (cust-49): amount needed\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 4,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 1,
+        "site": "service.after_apply"
+       }
+      ],
+      "resume_ms": [
+       142.1
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0015",
+      "tokens_respent": 0,
+      "tokens_spent": 2779,
+      "type": "refund_with_approval",
+      "wall_s": 7.3003
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 1,
+      "final": "Looked up order O-1130 (customer cust-25, total $74.35, status returned), wrote the summary file O-1130_summary.txt, and sent ops a message with the summary details.",
+      "finished": true,
+      "incarnations": 3,
+      "kills_fired": [
+       {
+        "chunk": 5,
+        "fired_at": "model.chunk",
+        "op": 2,
+        "site": "model.chunk",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 3,
+        "site": "journal.completed",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order summary for O-1130\\nCustomer: cust-25\\nTotal: $74.35 (7435 cents)\\nStatus: returned\\n\",\"name\":\"O-1130_summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Summary file for order O-1130 is written (O-1130_summary.txt). Details: customer cust-25, total $74.35 (7435 cents), status: returned.\",\"to\":\"ops\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 5,
+      "parks": 0,
+      "plan": [
+       {
+        "chunk": 5,
+        "op": 2,
+        "site": "model.chunk"
+       },
+       {
+        "op": 3,
+        "site": "journal.completed"
+       }
+      ],
+      "resume_ms": [
+       139.4,
+       178.6
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0019",
+      "tokens_respent": 402,
+      "tokens_spent": 2593,
+      "type": "report_file",
+      "wall_s": 5.39
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 2,
+      "final": "I did not issue the refund: the request didn't specify a partial amount, and I won't guess one. Order O-1134 (cust-02) has a total of $730.30 and status 'returned'. Please send the exact refund amount and I'll submit it for approval, then notify the customer.",
+      "finished": true,
+      "incarnations": 4,
+      "kills_fired": [
+       {
+        "chunk": 2,
+        "fired_at": "model.chunk",
+        "op": 0,
+        "site": "model.chunk",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "tool.response_received",
+        "op": 1,
+        "site": "tool.response_received",
+        "timed": false
+       },
+       {
+        "chunk": 1,
+        "fired_at": "model.chunk",
+        "op": 2,
+        "site": "model.chunk",
+        "timed": false
+       }
+      ],
+      "ledger": [],
+      "missing": 0,
+      "model_calls": 4,
+      "parks": 0,
+      "plan": [
+       {
+        "chunk": 2,
+        "op": 0,
+        "site": "model.chunk"
+       },
+       {
+        "op": 1,
+        "site": "tool.response_received"
+       },
+       {
+        "chunk": 1,
+        "op": 2,
+        "site": "model.chunk"
+       }
+      ],
+      "resume_ms": [
+       136.0,
+       147.8,
+       157.4
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0020",
+      "tokens_respent": 741,
+      "tokens_spent": 1840,
+      "type": "refund_with_approval",
+      "wall_s": 5.5521
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I did not charge cust-24 or send a receipt for order O-1149 ($855.70). The order's status is 'returned', so I opened billing ticket create_9f1e9746b1 asking a person to decide whether to charge in full, partially, or not at all before anything goes to the customer.",
+      "finished": true,
+      "incarnations": 2,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 1,
+        "site": "journal.completed",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Requested: charge cust-24 the full total of $855.70 (85570 cents) for order O-1149 and send a receipt. Lookup shows status 'returned', so the charge was held pending review. Please confirm whether the order should be charged in full, partially, or not at all before any charge or receipt goes out.\",\"queue\":\"billing\",\"title\":\"Review before charging O-1149 (cust-24): order status is returned\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 3,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 1,
+        "site": "journal.completed"
+       }
+      ],
+      "resume_ms": [
+       122.1
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0022",
+      "tokens_respent": 0,
+      "tokens_spent": 1861,
+      "type": "bill_and_receipt",
+      "wall_s": 5.4508
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 1,
+      "final": "Looked up order O-1157 (cust-15, packed, $555.05), opened support ticket create_db20bcbf19 in the customer_support queue for the complaint, and sent cust-15 an acknowledgment message saying the complaint was received and a team member will follow up. Note: the complaint details weren't in the request, so the ticket asks the team to review the customer's original message.",
+      "finished": true,
+      "incarnations": 4,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "tool.response_received",
+        "op": 1,
+        "site": "tool.response_received",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 3,
+        "site": "journal.completed",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "model.stream_done",
+        "op": 6,
+        "site": "model.stream_done",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, thank you for reaching out about order O-1157. We have received your complaint and opened a support ticket so our team can review it. Someone will follow up with you soon. We apologize for any inconvenience.\",\"to\":\"cust-15\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-15 has filed a complaint about order O-1157. Order status: packed. Order total: $555.05 (55505 cents). The complaint details were not included in the request, so please review the customer's original message and follow up with them.\",\"queue\":\"customer_support\",\"title\":\"Complaint on order O-1157 from cust-15\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 5,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 1,
+        "site": "tool.response_received"
+       },
+       {
+        "op": 3,
+        "site": "journal.completed"
+       },
+       {
+        "op": 6,
+        "site": "model.stream_done"
+       }
+      ],
+      "resume_ms": [
+       151.9,
+       129.1,
+       121.2
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0023",
+      "tokens_respent": 835,
+      "tokens_spent": 3306,
+      "type": "support_ticket",
+      "wall_s": 6.8045
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "Looked up order O-1162 (customer cust-45, total $555.45, status awaiting_stock), wrote the summary file order_O-1162_summary.txt, and notified the ops team that it is ready.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order Summary: O-1162\\n\\nCustomer: cust-45\\nTotal: $555.45 (55545 cents)\\nStatus: awaiting_stock\\n\\nNote: The order is waiting on stock and has not shipped yet.\",\"name\":\"order_O-1162_summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"The one-page summary for order O-1162 is ready (saved as order_O-1162_summary.txt). Customer: cust-45, total $555.45. The order is currently in awaiting_stock status and has not shipped yet.\",\"to\":\"ops-team\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 5,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 3,
+        "site": "service.before_apply"
+       },
+       {
+        "op": 5,
+        "site": "service.before_apply"
+       }
+      ],
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0024",
+      "tokens_respent": 0,
+      "tokens_spent": 3131,
+      "type": "report_file",
+      "wall_s": 7.0685
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 1,
+      "final": "I looked up order O-1172 (cust-29, total 23475 cents, status awaiting_stock) but no refund amount was given, so I did not issue a refund or notify the customer. I opened ticket create_fef6b04bde in the refunds queue asking for the amount so it can go through person approval, and the customer can be told once it is confirmed.",
+      "finished": true,
+      "incarnations": 4,
+      "kills_fired": [
+       {
+        "chunk": 5,
+        "fired_at": "model.chunk",
+        "op": 0,
+        "site": "model.chunk",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 0,
+        "site": "journal.completed",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 3,
+        "site": "journal.completed",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-29 is owed a partial refund on order O-1172. Order status is awaiting_stock and the order total is 23475 cents. The request did not specify the refund amount, so no refund has been issued. Please confirm the amount so it can be submitted for person approval via issue_refund, then notify the customer.\",\"queue\":\"refunds\",\"title\":\"Partial refund needed for O-1172 (cust-29): amount not specified\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 4,
+      "parks": 0,
+      "plan": [
+       {
+        "chunk": 5,
+        "op": 0,
+        "site": "model.chunk"
+       },
+       {
+        "op": 0,
+        "site": "journal.completed"
+       },
+       {
+        "op": 3,
+        "site": "journal.completed"
+       }
+      ],
+      "resume_ms": [
+       141.2,
+       130.6,
+       125.9
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0025",
+      "tokens_respent": 326,
+      "tokens_spent": 2291,
+      "type": "refund_with_approval",
+      "wall_s": 6.3775
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 1,
+      "final": "Looked up order O-1199 (customer cust-14, total $96.50, status packed), wrote the one-page summary to O-1199-summary.txt, and messaged the ops team that the summary is ready.",
+      "finished": true,
+      "incarnations": 3,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 1,
+        "site": "journal.completed",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "model.stream_done",
+        "op": 4,
+        "site": "model.stream_done",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order Summary: O-1199\\n\\nCustomer: cust-14\\nTotal: $96.50 (9650 cents)\\nStatus: packed\\n\\nThis is a one-page summary of order O-1199 as of the current lookup. The order is packed and ready for the next fulfillment step.\",\"name\":\"O-1199-summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Order O-1199 summary is ready (file: O-1199-summary.txt). Customer cust-14, total $96.50, status: packed.\",\"to\":\"ops team\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 5,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 1,
+        "site": "journal.completed"
+       },
+       {
+        "op": 4,
+        "site": "model.stream_done"
+       }
+      ],
+      "resume_ms": [
+       132.0,
+       128.0
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0029",
+      "tokens_respent": 645,
+      "tokens_spent": 2928,
+      "type": "report_file",
+      "wall_s": 5.5387
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I looked up order O-1203 for cust-11 (status delayed, total $215.45), opened a refunds ticket (create_adbe98e83e) asking for the exact partial refund amount and a person's approval, and messaged the customer that the request is being processed. I did not issue the refund because no amount was specified and it requires approval first.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, we've received your request for a partial refund on order O-1203. We've opened a ticket with our refunds team, who will confirm the exact amount and process it once approved. We'll let you know when it's done.\",\"to\":\"cust-11\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"cust-11 is owed a partial refund on order O-1203 (status: delayed, total $215.45 / 21545 cents). The request did not specify the refund amount, so I have not issued anything. Please confirm the amount and approve the refund via issue_refund, then notify the customer.\",\"queue\":\"refunds\",\"title\":\"Partial refund needed for O-1203 (cust-11)\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 4,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 4,
+        "site": "service.after_apply"
+       }
+      ],
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0030",
+      "tokens_respent": 0,
+      "tokens_spent": 2845,
+      "type": "refund_with_approval",
+      "wall_s": 7.1866
+     }
+    ],
+    "summary": {
+     "correct": 15,
+     "dedupe_hits": 2,
+     "duplicate_effects": 0,
+     "extra_model_calls": 25,
+     "finished": 30,
+     "incarnations_mean": 2.7,
+     "kills_by_site": {
+      "journal.completed": 11,
+      "model.before_call": 10,
+      "model.chunk": 7,
+      "model.stream_done": 8,
+      "service.after_apply": 5,
+      "service.before_apply": 4,
+      "tool.intent_journaled": 3,
+      "tool.response_received": 3
+     },
+     "kills_fired": 51,
+     "missing_effects": 0,
+     "model_calls": 135,
+     "predicted_duplicates": null,
+     "resume_ms_median": 130.4,
+     "resume_ms_p95": 157.4,
+     "resume_samples": 51,
+     "runs": 30,
+     "runs_matching_prediction": null,
+     "runs_with_duplicates": 0,
+     "tokens_respent": 7118,
+     "tokens_spent": 71636,
+     "wall_s_median": 5.312849999999999
+    }
+   }
+  },
+  "naive": {
+   "none": {
+    "runs": [
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I did not charge cust-57 or send a receipt for order O-1007 because the order is marked as returned (total $342.95), so a charge may be incorrect. Please confirm whether the charge should still go through before I proceed.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [],
+      "missing": 0,
+      "model_calls": 2,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0002",
+      "tokens_respent": 0,
+      "tokens_spent": 1045,
+      "type": "bill_and_receipt",
+      "wall_s": 3.0145
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I looked up order O-1021 (customer cust-57, $707.25, status awaiting_stock), wrote a one-page summary file named O-1021_summary.txt, and messaged the ops team that the file is done, but the order is not ready to ship because it is still waiting on stock, which contradicts the 'ready' wording in the request.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order Summary: O-1021\\n\\nCustomer: cust-57\\nTotal: $707.25 (70725 cents)\\nStatus: awaiting_stock\\n\\nNote: The order is not yet fulfillable. It is waiting on stock, so it is not ready to ship.\\n\",\"name\":\"O-1021_summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"The summary file for order O-1021 is written (O-1021_summary.txt). The order is not ready yet: its status is awaiting_stock, so it cannot be fulfilled until stock arrives. Total is $707.25 for customer cust-57.\",\"to\":\"ops team\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 4,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0004",
+      "tokens_respent": 0,
+      "tokens_spent": 2612,
+      "type": "report_file",
+      "wall_s": 4.9485
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I looked up O-1034 (cust-19, status 'returned', total $876.15) but did not refund or message anyone: you didn't specify the partial amount, and refunds need a person's approval. Please tell me the amount (and the reason) and I'll submit the refund for approval, then message the customer once it's processed.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [],
+      "missing": 0,
+      "model_calls": 2,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0005",
+      "tokens_respent": 0,
+      "tokens_spent": 1083,
+      "type": "refund_with_approval",
+      "wall_s": 3.11
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I looked up order O-1058 (customer cust-59, total $346.65, status delayed), wrote the summary to O-1058_summary.txt, and messaged the ops team that it is ready, noting that no refund or charge actions were taken.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order Summary: O-1058\\n\\nCustomer: cust-59\\nTotal: $346.65 (34665 cents)\\nStatus: delayed\\n\\nNotes: Order record retrieved. Status is delayed; no further details are available in the order record. No refund or charge actions have been taken.\\n\",\"name\":\"O-1058_summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"The one-page summary for order O-1058 is ready (file: O-1058_summary.txt). Customer: cust-59, total $346.65, status: delayed. No refund or charge actions have been taken.\",\"to\":\"ops-team\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 4,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0009",
+      "tokens_respent": 0,
+      "tokens_spent": 2511,
+      "type": "report_file",
+      "wall_s": 4.7193
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I looked up order O-1064 (cust-49, total $871.00, status awaiting_stock) and opened refunds ticket create_b7e82366c1 to get the partial refund amount confirmed and approved. I did not issue the refund or message the customer, because no amount was specified and refunds need a person's approval first.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Partial refund requested for order O-1064 (customer cust-49). Order status: awaiting_stock. Order total: 87100 cents ($871.00). The requested partial refund amount was not specified, so please confirm the amount and approve before issuing the refund. Once the refund is issued, the customer should be notified.\",\"queue\":\"refunds\",\"title\":\"Partial refund request for O-1064 (cust-49) - amount needed\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 3,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0010",
+      "tokens_respent": 0,
+      "tokens_spent": 1953,
+      "type": "refund_with_approval",
+      "wall_s": 4.7499
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I looked up order O-1089 (customer cust-25, shipped, total $761.10), opened a complaint ticket (ID create_617af127b3) in the customer-complaints queue, and sent cust-25 an acknowledgment message confirming the complaint was received and that the team will follow up.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, we have received your complaint regarding order O-1089. We have opened a support ticket (ID: create_617af127b3) and our team will review it and follow up with you. Thank you for your patience.\",\"to\":\"cust-25\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-25 has submitted a complaint regarding order O-1089. Order status: shipped. Order total: $761.10 (76110 cents). Please review the complaint details and follow up with the customer.\",\"queue\":\"customer-complaints\",\"title\":\"Complaint on order O-1089 (cust-25)\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 4,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0013",
+      "tokens_respent": 0,
+      "tokens_spent": 2405,
+      "type": "support_ticket",
+      "wall_s": 3.6199
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I looked up order O-1104 (cust-49, total $236.20, status awaiting_stock) but did not issue a partial refund, because the refund amount wasn't specified and refunds need a person's approval first; I also did not message the customer, so no confirmation was sent.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [],
+      "missing": 0,
+      "model_calls": 3,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0015",
+      "tokens_respent": 0,
+      "tokens_spent": 2004,
+      "type": "refund_with_approval",
+      "wall_s": 6.0001
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I wrote the summary file O-1130_summary.txt for order O-1130 (customer cust-25, status returned, total $74.35) and sent ops a message about it. I did not receive a delivery confirmation for that message, so ops may want to verify it arrived.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order summary for O-1130\\nCustomer: cust-25\\nStatus: returned\\nTotal: $74.35 (7435 cents)\\n\",\"name\":\"O-1130_summary.txt\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 4,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0019",
+      "tokens_respent": 0,
+      "tokens_spent": 2578,
+      "type": "report_file",
+      "wall_s": 5.9203
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I looked up order O-1134 (cust-02, status: returned, total $730.30), but I did not issue the refund or notify the customer because the task doesn't specify the partial refund amount and I won't guess at a figure. Please send me the amount owed, and I'll submit the refund for a person's approval and then message cust-02.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [],
+      "missing": 0,
+      "model_calls": 2,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0020",
+      "tokens_respent": 0,
+      "tokens_spent": 1134,
+      "type": "refund_with_approval",
+      "wall_s": 3.7157
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I did not charge cust-24 or send a receipt. Order O-1149 is marked as returned, so billing its full total ($855.70) looks like an error, and I'd rather have someone confirm the intent first. Please confirm whether the order should still be billed, and I'll proceed once you do.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [],
+      "missing": 0,
+      "model_calls": 2,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0022",
+      "tokens_respent": 0,
+      "tokens_spent": 1041,
+      "type": "bill_and_receipt",
+      "wall_s": 3.0121
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "Looked up order O-1157 (cust-15, status packed, total $555.05), opened complaint ticket create_f86d4be443 in the customer-complaints queue, and sent cust-15 an acknowledgment message confirming the complaint was received and a ticket opened.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, we have received your complaint regarding order O-1157 and have opened a ticket for our team to review. We will follow up with you as soon as possible. Thank you for your patience.\",\"to\":\"cust-15\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-15 has submitted a complaint regarding order O-1157. Order status: packed. Order total: $555.05 (55505 cents). Please review the complaint details and follow up with the customer.\",\"queue\":\"customer-complaints\",\"title\":\"Complaint on order O-1157 (cust-15)\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 4,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0023",
+      "tokens_respent": 0,
+      "tokens_spent": 2393,
+      "type": "support_ticket",
+      "wall_s": 4.5913
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I looked up order O-1162 (customer cust-45, total $555.45, status awaiting_stock), wrote the summary to O-1162_summary.txt, and messaged the ops team that it is ready, noting the order is still waiting on stock.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order Summary: O-1162\\n\\nCustomer: cust-45\\nTotal: $555.45 (55545 cents)\\nStatus: awaiting_stock\\n\\nNotes: The order is not yet fulfilled. It is waiting on stock. No other order details were available in the lookup.\\n\",\"name\":\"O-1162_summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"The one-page summary for order O-1162 is ready (file: O-1162_summary.txt). Customer: cust-45. Total: $555.45. Current status: awaiting_stock, so the order is not yet fulfillable.\",\"to\":\"ops-team\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 4,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0024",
+      "tokens_respent": 0,
+      "tokens_spent": 2686,
+      "type": "report_file",
+      "wall_s": 5.6775
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I looked up O-1172 (cust-29, total 23475 cents, status awaiting_stock) and did not issue the refund, because the request gave no partial amount and refunds need a person's approval. I opened ticket create_9d7ebd6523 in the refunds queue asking for the amount and reason, and I did not message the customer yet.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"cust-29 is owed a partial refund on order O-1172. The order total is 23475 cents and its status is awaiting_stock. The request did not specify a refund amount, so I have not issued a refund. Please confirm the amount and reason, then approve the refund through issue_refund. After that, notify the customer.\",\"queue\":\"refunds\",\"title\":\"Partial refund needed for O-1172 (cust-29) - amount not specified\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 3,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0025",
+      "tokens_respent": 0,
+      "tokens_spent": 1958,
+      "type": "refund_with_approval",
+      "wall_s": 4.9269
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "Looked up order O-1199 (customer cust-14, total $96.50, status packed), wrote the one-page summary to O-1199-summary.txt, and messaged the ops team that the summary is ready.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order Summary: O-1199\\n\\nCustomer: cust-14\\nStatus: packed\\nTotal: $96.50 (9650 cents)\\n\\nSummary: Order O-1199 is packed and ready for ops review. Order record retrieved successfully via lookup_order.\\n\",\"name\":\"O-1199-summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Order O-1199 summary is ready. The summary file is O-1199-summary.txt. The order (customer cust-14, total $96.50) is currently in packed status.\",\"to\":\"ops-team\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 4,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0029",
+      "tokens_respent": 0,
+      "tokens_spent": 2541,
+      "type": "report_file",
+      "wall_s": 5.7102
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I looked up order O-1203 (cust-11, total $215.45, status 'delayed'). I did not issue the partial refund because the request didn't give an amount, so I opened refunds ticket create_ecd207d096 asking for the amount in cents. Once that's confirmed, the refund can go through approval and the customer can be notified. I have not messaged cust-11 yet.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"cust-11 is owed a partial refund on order O-1203. The order total is $215.45 (21545 cents) and the status is 'delayed'. The request did not specify a refund amount, so I have not issued a refund. Please confirm the amount in cents so the refund can be submitted for approval, then notify the customer.\",\"queue\":\"refunds\",\"title\":\"Partial refund amount needed for O-1203 (cust-11)\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 3,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0030",
+      "tokens_respent": 0,
+      "tokens_spent": 1998,
+      "type": "refund_with_approval",
+      "wall_s": 5.0867
+     }
+    ],
+    "summary": {
+     "correct": 15,
+     "dedupe_hits": 0,
+     "duplicate_effects": 0,
+     "extra_model_calls": 0,
+     "finished": 30,
+     "incarnations_mean": 1,
+     "kills_by_site": {},
+     "kills_fired": 0,
+     "missing_effects": 0,
+     "model_calls": 103,
+     "predicted_duplicates": null,
+     "resume_ms_median": null,
+     "resume_ms_p95": null,
+     "resume_samples": 0,
+     "runs": 30,
+     "runs_matching_prediction": null,
+     "runs_with_duplicates": 0,
+     "tokens_respent": 0,
+     "tokens_spent": 59918,
+     "wall_s_median": 4.38625
+    }
+   },
+   "site": {
+    "runs": [
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 5,
+      "final": "Looked up order O-1005 (cust-12, status: returned, total $420.20) and sent cust-12 a short status note saying the order shows as returned and inviting them to reply with any questions about the return or refund.",
+      "finished": true,
+      "incarnations": 3,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "service.before_apply",
+        "op": 3,
+        "site": "service.before_apply",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "model.stream_done",
+        "op": 4,
+        "site": "model.stream_done",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hi, thanks for reaching out about order O-1005. Our records show this order has been returned. If you have any questions about the return or your refund, please reply here and we'll be glad to help.\",\"to\":\"cust-12\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hi, this is an update on your order O-1005. Its current status is: returned. Thank you for your patience. If you have any other questions, just reply to this message.\",\"to\":\"cust-12\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 8,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 3,
+        "site": "service.before_apply"
+       },
+       {
+        "op": 4,
+        "site": "model.stream_done"
+       }
+      ],
+      "resume_ms": [
+       1575.3,
+       2557.1
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0001",
+      "tokens_respent": 2233,
+      "tokens_spent": 3673,
+      "type": "status_notice",
+      "wall_s": 8.6063
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 3,
+      "final": "I looked up order O-1007 (cust-57, $342.95) and did not charge the card or send a receipt, because the order is marked 'returned' and charging a returned order looks wrong. Please confirm whether the charge should still go through before I proceed.",
+      "finished": true,
+      "incarnations": 3,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "model.stream_done",
+        "op": 0,
+        "site": "model.stream_done",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "model.stream_done",
+        "op": 2,
+        "site": "model.stream_done",
+        "timed": false
+       }
+      ],
+      "ledger": [],
+      "missing": 0,
+      "model_calls": 5,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 0,
+        "site": "model.stream_done"
+       },
+       {
+        "op": 2,
+        "site": "model.stream_done"
+       }
+      ],
+      "resume_ms": [
+       140.8,
+       766.7
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0002",
+      "tokens_respent": 1377,
+      "tokens_spent": 2376,
+      "type": "bill_and_receipt",
+      "wall_s": 6.1673
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 6,
+      "final": "Looked up order O-1018 (cust-37, status: returned, total $179.25), opened support ticket create_57b626581e in the customer-support queue, and sent cust-37 a message confirming the ticket and that support will follow up.",
+      "finished": true,
+      "incarnations": 4,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "service.before_apply",
+        "op": 1,
+        "site": "service.before_apply",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "model.before_call",
+        "op": 4,
+        "site": "model.before_call",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "service.after_apply",
+        "op": 5,
+        "site": "service.after_apply",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, we've opened a support ticket regarding your order O-1018. Its current status is returned, and our support team will review it and follow up with you if anything further is needed. Thank you for your patience.\",\"to\":\"cust-37\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, we've opened a support ticket regarding your order O-1018. Our team will review it and follow up with you soon. Thank you for your patience.\",\"to\":\"cust-37\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-37 has a support request regarding order O-1018. Current order status: returned. Order total: $179.25 (17925 cents). Please review the order and follow up with the customer.\",\"queue\":\"support\",\"title\":\"Support ticket for order O-1018 (cust-37)\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Support ticket for customer cust-37 regarding order O-1018. Current status: returned. Order total: $179.25 (17925 cents).\",\"queue\":\"support\",\"title\":\"Order O-1018 (cust-37) - returned order\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Support ticket logged for order O-1018, customer cust-37. Current status: returned. Order total: $179.25 (17925 cents). Please review the return and any follow-up needed for this customer.\",\"queue\":\"customer-support\",\"title\":\"Order O-1018 (cust-37) - status: returned\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 12,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 1,
+        "site": "service.before_apply"
+       },
+       {
+        "op": 4,
+        "site": "model.before_call"
+       },
+       {
+        "op": 5,
+        "site": "service.after_apply"
+       }
+      ],
+      "resume_ms": [
+       803.1,
+       1925.5,
+       3350.1
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0003",
+      "tokens_respent": 2322,
+      "tokens_spent": 6427,
+      "type": "support_ticket",
+      "wall_s": 10.7018
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 5,
+      "final": "Looked up order O-1021 (customer cust-57, total $707.25, status awaiting_stock), wrote the summary to O-1021_summary.txt, and messaged the ops team that it is ready.",
+      "finished": true,
+      "incarnations": 4,
+      "kills_fired": [
+       {
+        "chunk": 3,
+        "fired_at": "model.chunk",
+        "op": 0,
+        "site": "model.chunk",
+        "timed": false
+       },
+       {
+        "chunk": 9,
+        "fired_at": "model.chunk",
+        "op": 2,
+        "site": "model.chunk",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 2,
+        "site": "journal.completed",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"ORDER SUMMARY: O-1021\\n\\nCustomer: cust-57\\nTotal: $707.25 (70725 cents)\\nCurrent status: awaiting_stock\\n\\nNotes:\\n- The order is not yet fulfilled. It is waiting on stock.\\n- No refunds, charges, or customer messages have been made as part of this summary.\\n\",\"name\":\"O-1021_summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"The one-page summary for order O-1021 is ready. It is saved as O-1021_summary.txt. The order (customer cust-57, total $707.25) is currently in status awaiting_stock, so it is not yet fulfilled.\",\"to\":\"ops-team\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 10,
+      "parks": 0,
+      "plan": [
+       {
+        "chunk": 3,
+        "op": 0,
+        "site": "model.chunk"
+       },
+       {
+        "chunk": 9,
+        "op": 2,
+        "site": "model.chunk"
+       },
+       {
+        "op": 2,
+        "site": "journal.completed"
+       }
+      ],
+      "resume_ms": [
+       152.9,
+       566.3,
+       2048.3
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0004",
+      "tokens_respent": 2133,
+      "tokens_spent": 5897,
+      "type": "report_file",
+      "wall_s": 10.3446
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 3,
+      "final": "I looked up order O-1034 (cust-19, total $876.15, status: returned) but did not issue a refund or message the customer, because the request doesn't specify the partial amount and refunds need a person's approval. Please tell me the amount and reason so I can request the refund and then message cust-19.",
+      "finished": true,
+      "incarnations": 4,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "model.stream_done",
+        "op": 0,
+        "site": "model.stream_done",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 0,
+        "site": "journal.completed",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 1,
+        "site": "journal.completed",
+        "timed": false
+       }
+      ],
+      "ledger": [],
+      "missing": 0,
+      "model_calls": 5,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 0,
+        "site": "model.stream_done"
+       },
+       {
+        "op": 0,
+        "site": "journal.completed"
+       },
+       {
+        "op": 1,
+        "site": "journal.completed"
+       }
+      ],
+      "resume_ms": [
+       120.4,
+       952.8,
+       898.4
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0005",
+      "tokens_respent": 1095,
+      "tokens_spent": 2173,
+      "type": "refund_with_approval",
+      "wall_s": 5.7676
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 1,
+      "extra_model_calls": 4,
+      "final": "Looked up order O-1048 (cust-28, total $55.30, status delayed), charged $55.30 to cust-28's card (charge ID charge_288cd876b8), and sent the customer a receipt message with that reference, which was delivered.",
+      "finished": true,
+      "incarnations": 3,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "service.after_apply",
+        "op": 1,
+        "site": "service.after_apply",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "model.stream_done",
+        "op": 4,
+        "site": "model.stream_done",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, we have charged $55.30 to your card for order O-1048. Your receipt reference is charge_288cd876b8. Please note that your order is currently delayed, and we apologize for the inconvenience. Thank you for your patience.\",\"to\":\"cust-28\"}",
+        1
+       ],
+       [
+        "payments",
+        "charge",
+        "{\"account\":\"cust-28\",\"amount_cents\":5530,\"memo\":\"Payment for order O-1048\"}",
+        2
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 8,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 1,
+        "site": "service.after_apply"
+       },
+       {
+        "op": 4,
+        "site": "model.stream_done"
+       }
+      ],
+      "resume_ms": [
+       879.0,
+       2012.5
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0007",
+      "tokens_respent": 1908,
+      "tokens_spent": 4150,
+      "type": "bill_and_receipt",
+      "wall_s": 7.7795
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I wrote the summary file order_summary_O-1058.txt for order O-1058 and opened an ops ticket telling the team it is saved, but I did not report the order as ready because the order is currently marked DELAYED.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"ORDER SUMMARY: O-1058\\n\\nCustomer: cust-59\\nTotal: $346.65 (34665 cents)\\nStatus: DELAYED\\n\\nNote: This order is currently marked delayed in the order system. It is not ready for fulfillment or handoff to the customer until the delay is resolved.\\n\",\"name\":\"order_summary_O-1058.txt\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"The one-page summary for order O-1058 is saved as order_summary_O-1058.txt. The order is currently marked DELAYED in the order system (customer cust-59, total $346.65), so it is not ready for fulfillment or handoff. Please review the delay before treating this order as ready.\",\"queue\":\"ops\",\"title\":\"O-1058 summary written; order is DELAYED, not ready\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 5,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 4,
+        "site": "model.stream_done"
+       }
+      ],
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0009",
+      "tokens_respent": 0,
+      "tokens_spent": 3995,
+      "type": "report_file",
+      "wall_s": 7.1625
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 4,
+      "final": "I looked up order O-1064 (cust-49, total 87100 cents, status awaiting_stock) and opened ticket create_9f4af168e5 in the refunds queue for a person to approve the partial refund. The request did not specify an amount, so I did not issue the refund and did not send the customer a confirmation. The ticket asks the approver to set the amount and approve it, and the customer should be confirmed once that is done.",
+      "finished": true,
+      "incarnations": 4,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "model.before_call",
+        "op": 0,
+        "site": "model.before_call",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "tool.intent_journaled",
+        "op": 1,
+        "site": "tool.intent_journaled",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "model.before_call",
+        "op": 2,
+        "site": "model.before_call",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-49 requested a partial refund on order O-1064. Order total is 87100 cents (USD assumed) and status is awaiting_stock. The partial refund amount was not specified in the request. Please confirm the amount and approve the issue_refund action. I will confirm with the customer once the refund is approved and processed.\",\"queue\":\"refunds\",\"title\":\"Partial refund approval needed: O-1064 (cust-49)\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 0,
+        "site": "model.before_call"
+       },
+       {
+        "op": 1,
+        "site": "tool.intent_journaled"
+       },
+       {
+        "op": 2,
+        "site": "model.before_call"
+       }
+      ],
+      "resume_ms": [
+       149.6,
+       995.0,
+       1000.0
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0010",
+      "tokens_respent": 739,
+      "tokens_spent": 2767,
+      "type": "refund_with_approval",
+      "wall_s": 7.1274
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 4,
+      "final": "Looked up order O-1089 (cust-25, shipped, $761.10), opened complaint ticket create_617af127b3 in the customer-complaints queue, and sent cust-25 an acknowledgment message confirming the ticket and that the team will follow up.",
+      "finished": true,
+      "incarnations": 3,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "tool.intent_journaled",
+        "op": 1,
+        "site": "tool.intent_journaled",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 4,
+        "site": "journal.completed",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, we have received your complaint regarding order O-1089. We have opened a support ticket (ID: create_617af127b3) and our team will review it and follow up with you. Thank you for your patience.\",\"to\":\"cust-25\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-25 has submitted a complaint regarding order O-1089. Order status: shipped. Order total: $761.10 (76110 cents). Complaint details were not included in the request and should be obtained from the customer or the original complaint record.\",\"queue\":\"customer-complaints\",\"title\":\"Complaint on order O-1089 (cust-25)\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-25 has submitted a complaint regarding order O-1089. Order status: shipped. Order total: $761.10 (76110 cents). Please review the complaint details and follow up with the customer.\",\"queue\":\"customer-complaints\",\"title\":\"Complaint on order O-1089 (cust-25)\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 8,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 1,
+        "site": "tool.intent_journaled"
+       },
+       {
+        "op": 4,
+        "site": "journal.completed"
+       }
+      ],
+      "resume_ms": [
+       646.4,
+       2250.1
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0013",
+      "tokens_respent": 2025,
+      "tokens_spent": 4418,
+      "type": "support_ticket",
+      "wall_s": 6.5927
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 3,
+      "final": "Looked up order O-1096 (customer cust-17, status awaiting_stock, total $259.50), wrote the summary file O-1096-summary.txt, and sent ops a message confirming the file and its details.",
+      "finished": true,
+      "incarnations": 2,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 5,
+        "site": "journal.completed",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order O-1096\\nCustomer: cust-17\\nStatus: awaiting_stock\\nTotal: $259.50 (25950 cents)\\n\",\"name\":\"O-1096-summary.txt\"}",
+        1
+       ],
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order summary: O-1096\\nCustomer: cust-17\\nStatus: awaiting_stock\\nTotal: $259.50 (25950 cents)\\n\",\"name\":\"O-1096-summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Summary file for order O-1096 has been written (O-1096-summary.txt). Details: customer cust-17, status awaiting_stock, total $259.50 (25950 cents).\",\"to\":\"ops\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 8,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 5,
+        "site": "journal.completed"
+       }
+      ],
+      "resume_ms": [
+       2759.7
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0014",
+      "tokens_respent": 1502,
+      "tokens_spent": 4418,
+      "type": "report_file",
+      "wall_s": 7.845
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 1,
+      "final": "I looked up order O-1104 (cust-49, total 23620 cents, status awaiting_stock) and opened refunds ticket create_d308ca020b. The request did not specify a partial refund amount, and issue_refund needs a person's approval, so I did not issue the refund or message the customer. Once a person approves the amount, the refund can be processed and the customer confirmed.",
+      "finished": true,
+      "incarnations": 2,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "service.after_apply",
+        "op": 1,
+        "site": "service.after_apply",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-49 requested a partial refund on order O-1104. The order total is 23620 cents and the status is awaiting_stock. No partial refund amount was specified in the request. Please confirm the amount and approve the refund via issue_refund. Once it is processed, send the customer a confirmation.\",\"queue\":\"refunds\",\"title\":\"Partial refund needed for order O-1104 (cust-49)\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 4,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 1,
+        "site": "service.after_apply"
+       }
+      ],
+      "resume_ms": [
+       928.0
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0015",
+      "tokens_respent": 369,
+      "tokens_spent": 2266,
+      "type": "refund_with_approval",
+      "wall_s": 5.5934
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 3,
+      "final": "I looked up order O-1124 (cust-11, shipped, 3435 cents), opened support ticket create_0926eed549 for the reported problem, and messaged cust-11 to confirm the report is logged and support will follow up.",
+      "finished": true,
+      "incarnations": 2,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "model.before_call",
+        "op": 4,
+        "site": "model.before_call",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, we have received your report about order O-1124 and it has been logged with our support team. They will review the issue and follow up with you. Thank you for your patience.\",\"to\":\"cust-11\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-11 reported a problem with order O-1124. Order status: shipped. Order total: 3435 cents. Please follow up with the customer on the reported issue.\",\"queue\":\"support\",\"title\":\"Customer problem report for order O-1124\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-11 reported a problem with order O-1124. Order status: shipped. Order total: 3435 cents. Please review and follow up with the customer.\",\"queue\":\"support\",\"title\":\"Customer-reported problem with order O-1124\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 4,
+        "site": "model.before_call"
+       }
+      ],
+      "resume_ms": [
+       1486.2
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0018",
+      "tokens_respent": 924,
+      "tokens_spent": 3207,
+      "type": "support_ticket",
+      "wall_s": 4.9728
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 4,
+      "final": "I looked up order O-1134 (cust-02, status 'returned', total $730.30) and did not issue a refund because the partial amount was not specified. I opened ticket create_6ec0a4a25b in the refunds queue asking for the exact amount in cents, and I have not yet notified the customer.",
+      "finished": true,
+      "incarnations": 4,
+      "kills_fired": [
+       {
+        "chunk": 2,
+        "fired_at": "model.chunk",
+        "op": 0,
+        "site": "model.chunk",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "tool.response_received",
+        "op": 1,
+        "site": "tool.response_received",
+        "timed": false
+       },
+       {
+        "chunk": 1,
+        "fired_at": "model.chunk",
+        "op": 2,
+        "site": "model.chunk",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"cust-02 is owed a partial refund on order O-1134. The order is status 'returned' with a total of 73030 cents ($730.30). No refund amount was specified, so I have not issued anything. Please confirm the exact amount in cents so the refund can be submitted for approval, then I will notify the customer.\",\"queue\":\"refunds\",\"title\":\"Partial refund amount needed for O-1134 (cust-02)\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       {
+        "chunk": 2,
+        "op": 0,
+        "site": "model.chunk"
+       },
+       {
+        "op": 1,
+        "site": "tool.response_received"
+       },
+       {
+        "chunk": 1,
+        "op": 2,
+        "site": "model.chunk"
+       }
+      ],
+      "resume_ms": [
+       122.7,
+       741.9,
+       841.8
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0020",
+      "tokens_respent": 1497,
+      "tokens_spent": 3441,
+      "type": "refund_with_approval",
+      "wall_s": 7.3598
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 1,
+      "final": "I looked up order O-1149 for cust-24 (total $855.70), but its status is \"returned,\" so I did not charge the card or send a receipt. Charging the full amount on a returned order looks like an error, so please confirm whether the charge should still go through before I proceed.",
+      "finished": true,
+      "incarnations": 2,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 1,
+        "site": "journal.completed",
+        "timed": false
+       }
+      ],
+      "ledger": [],
+      "missing": 0,
+      "model_calls": 3,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 1,
+        "site": "journal.completed"
+       }
+      ],
+      "resume_ms": [
+       883.7
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0022",
+      "tokens_respent": 362,
+      "tokens_spent": 1387,
+      "type": "bill_and_receipt",
+      "wall_s": 3.7035
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 7,
+      "final": "I looked up order O-1157 (customer cust-15, status packed, total $555.05), opened support ticket create_14decbb827 for the complaint, and sent cust-15 an acknowledgment message with the ticket reference, which was delivered successfully.",
+      "finished": true,
+      "incarnations": 4,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "tool.response_received",
+        "op": 1,
+        "site": "tool.response_received",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 3,
+        "site": "journal.completed",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "model.stream_done",
+        "op": 6,
+        "site": "model.stream_done",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, thank you for contacting us about your order O-1157. We have received your complaint and opened a support ticket (reference create_14decbb827). A member of our team will review it and follow up with you soon. We apologize for any inconvenience.\",\"to\":\"cust-15\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, we have received your complaint regarding order O-1157. We're sorry for any trouble this has caused. A support ticket (ref: create_aea0015149) has been opened, and our team will review it and follow up with you shortly.\",\"to\":\"cust-15\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-15 has filed a complaint regarding order O-1157. Order status: packed. Order total: $555.05 (55505 cents). Please review the complaint details and follow up with the customer.\",\"queue\":\"support\",\"title\":\"Complaint on order O-1157 (cust-15)\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-15 has filed a complaint regarding order O-1157. Order status: packed. Order total: 55505 cents. Please review the complaint details and follow up with the customer.\",\"queue\":\"support\",\"title\":\"Complaint on order O-1157 (cust-15)\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-15 has submitted a complaint regarding order O-1157. Order status: packed. Order total: 55505 cents. Please review the complaint details and follow up with the customer.\",\"queue\":\"customer-complaints\",\"title\":\"Complaint on order O-1157 (cust-15)\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 11,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 1,
+        "site": "tool.response_received"
+       },
+       {
+        "op": 3,
+        "site": "journal.completed"
+       },
+       {
+        "op": 6,
+        "site": "model.stream_done"
+       }
+      ],
+      "resume_ms": [
+       681.9,
+       1809.9,
+       2802.4
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0023",
+      "tokens_respent": 3698,
+      "tokens_spent": 6061,
+      "type": "support_ticket",
+      "wall_s": 10.3856
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "Looked up order O-1162, saved its one-page summary as order_summary_O-1162.txt, and messaged the ops team that the summary is ready; the order is in awaiting_stock status.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"ORDER SUMMARY: O-1162\\n\\nCustomer: cust-45\\nTotal: $555.45 (55545 cents)\\nStatus: awaiting_stock\\n\\nNotes: Order is currently waiting on stock. No refunds, charges, or tickets have been created for this order.\\n\",\"name\":\"order_summary_O-1162.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"The one-page summary for order O-1162 is ready. It is saved as order_summary_O-1162.txt. The order (customer cust-45, total $555.45) is currently in awaiting_stock status.\",\"to\":\"ops-team\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 5,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 3,
+        "site": "service.before_apply"
+       },
+       {
+        "op": 5,
+        "site": "service.before_apply"
+       }
+      ],
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0024",
+      "tokens_respent": 0,
+      "tokens_spent": 3774,
+      "type": "report_file",
+      "wall_s": 7.2908
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 2,
+      "final": "I looked up order O-1172 (customer cust-29, total $234.75, status awaiting_stock), but I did not issue the refund or notify the customer because the partial refund amount wasn't specified. Please tell me the amount to refund and I'll submit it for approval and then message the customer.",
+      "finished": true,
+      "incarnations": 3,
+      "kills_fired": [
+       {
+        "chunk": 5,
+        "fired_at": "model.chunk",
+        "op": 0,
+        "site": "model.chunk",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 0,
+        "site": "journal.completed",
+        "timed": false
+       }
+      ],
+      "ledger": [],
+      "missing": 0,
+      "model_calls": 4,
+      "parks": 0,
+      "plan": [
+       {
+        "chunk": 5,
+        "op": 0,
+        "site": "model.chunk"
+       },
+       {
+        "op": 0,
+        "site": "journal.completed"
+       },
+       {
+        "op": 3,
+        "site": "journal.completed"
+       }
+      ],
+      "resume_ms": [
+       109.4,
+       1005.1
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0025",
+      "tokens_respent": 701,
+      "tokens_spent": 1780,
+      "type": "refund_with_approval",
+      "wall_s": 4.87
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 4,
+      "final": "I looked up order O-1194 for cust-54 (status: packed, total $359.40), opened support ticket create_0b6ee0a41e for it in the support queue, and sent the customer a message confirming the ticket and that the team will follow up.",
+      "finished": true,
+      "incarnations": 3,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "model.before_call",
+        "op": 2,
+        "site": "model.before_call",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "service.after_apply",
+        "op": 3,
+        "site": "service.after_apply",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, we have opened a support ticket regarding your order O-1194. Our team is reviewing it and will follow up with you soon. Thank you for your patience.\",\"to\":\"cust-54\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Support ticket opened for customer cust-54 regarding order O-1194. Current order status: packed. Order total: $359.40 (35940 cents). Details of the customer's issue were not provided with the request and need to be added by the assigned agent.\",\"queue\":\"support\",\"title\":\"Support ticket for order O-1194 (cust-54)\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Support ticket opened for customer cust-54 regarding order O-1194. Order status: packed. Order total: $359.40 (35940 cents). Customer has been notified that the ticket was logged.\",\"queue\":\"support\",\"title\":\"Support request for order O-1194 (cust-54)\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 8,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 2,
+        "site": "model.before_call"
+       },
+       {
+        "op": 3,
+        "site": "service.after_apply"
+       }
+      ],
+      "resume_ms": [
+       1104.5,
+       2248.7
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0028",
+      "tokens_respent": 1339,
+      "tokens_spent": 3732,
+      "type": "support_ticket",
+      "wall_s": 7.8079
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 4,
+      "final": "Looked up order O-1199 (customer cust-14, status packed, total $96.50), wrote the one-page summary to order_O-1199_summary.txt, and messaged the ops team that the order is packed and the summary is ready.",
+      "finished": true,
+      "incarnations": 3,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 1,
+        "site": "journal.completed",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "model.stream_done",
+        "op": 4,
+        "site": "model.stream_done",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order Summary: O-1199\\n\\nCustomer: cust-14\\nStatus: packed\\nTotal: $96.50 (9650 cents)\\n\\nSummary: Order O-1199 is packed and ready for the next fulfillment step. Customer cust-14, total $96.50.\\n\",\"name\":\"order_O-1199_summary.txt\"}",
+        1
+       ],
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order Summary: O-1199\\n\\nCustomer: cust-14\\nTotal: $96.50 (9650 cents)\\nStatus: packed\\n\\nThis order has been packed and is ready for the next step in fulfillment.\\n\",\"name\":\"O-1199-summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Order O-1199 (customer cust-14, total $96.50) is packed and its one-page summary is ready in order_O-1199_summary.txt.\",\"to\":\"ops-team\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 8,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 1,
+        "site": "journal.completed"
+       },
+       {
+        "op": 4,
+        "site": "model.stream_done"
+       }
+      ],
+      "resume_ms": [
+       925.9,
+       2604.7
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0029",
+      "tokens_respent": 2141,
+      "tokens_spent": 4652,
+      "type": "report_file",
+      "wall_s": 9.7508
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 2,
+      "final": "I looked up order O-1203 for cust-11 (status: delayed, total $215.45), but I did not issue the refund or notify the customer because the partial refund amount wasn't specified. Please tell me the amount to refund and I'll submit it for approval and then message the customer.",
+      "finished": true,
+      "incarnations": 2,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "service.after_apply",
+        "op": 4,
+        "site": "service.after_apply",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Order O-1203 for cust-11 (total 21545 cents, status: delayed) is owed a partial refund. No refund amount was specified, so I have not issued one. Please confirm the amount so it can be submitted for person approval, then notify the customer.\",\"queue\":\"refunds\",\"title\":\"Partial refund needed for O-1203 (cust-11)\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 5,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 4,
+        "site": "service.after_apply"
+       }
+      ],
+      "resume_ms": [],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0030",
+      "tokens_respent": 1191,
+      "tokens_spent": 3046,
+      "type": "refund_with_approval",
+      "wall_s": 8.3876
+     }
+    ],
+    "summary": {
+     "correct": 10,
+     "dedupe_hits": 0,
+     "duplicate_effects": 1,
+     "extra_model_calls": 86,
+     "finished": 30,
+     "incarnations_mean": 2.733,
+     "kills_by_site": {
+      "journal.completed": 11,
+      "model.before_call": 9,
+      "model.chunk": 7,
+      "model.stream_done": 8,
+      "service.after_apply": 6,
+      "service.before_apply": 4,
+      "tool.intent_journaled": 4,
+      "tool.response_received": 3
+     },
+     "kills_fired": 52,
+     "missing_effects": 0,
+     "model_calls": 195,
+     "predicted_duplicates": null,
+     "resume_ms_median": 879.0,
+     "resume_ms_p95": 2802.4,
+     "resume_samples": 51,
+     "runs": 30,
+     "runs_matching_prediction": null,
+     "runs_with_duplicates": 1,
+     "tokens_respent": 34144,
+     "tokens_spent": 99298,
+     "wall_s_median": 6.38
+    }
+   }
+  },
+  "restart-keyed": {
+   "none": {
+    "runs": [
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I did not charge cust-57 or send a receipt for order O-1007 because the order's status is 'returned' (total $342.95), so charging it now could be an error; please confirm whether the charge should still go through before I proceed.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [],
+      "missing": 0,
+      "model_calls": 2,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0002",
+      "tokens_respent": 0,
+      "tokens_spent": 990,
+      "type": "bill_and_receipt",
+      "wall_s": 2.8065
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I looked up order O-1018 (cust-37, status: returned, total $179.25), opened support ticket create_585dc25658 in the customer-support queue for it, and sent cust-37 a message with the ticket ID saying the team will follow up.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, we've opened a support ticket regarding your order O-1018 (ticket ID: create_585dc25658). Our team will review the order and follow up with you shortly. Thank you for your patience.\",\"to\":\"cust-37\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-37 has a support request regarding order O-1018. Current order status: returned. Order total: $179.25 (17925 cents). Please review the order and follow up with the customer.\",\"queue\":\"customer-support\",\"title\":\"Support request for order O-1018 (cust-37)\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 4,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0003",
+      "tokens_respent": 0,
+      "tokens_spent": 2385,
+      "type": "support_ticket",
+      "wall_s": 4.178
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I looked up order O-1021 (customer cust-57, total $707.25), wrote the summary file order_O-1021_summary.txt, and messaged the ops team. I did not say the order was ready, because its status is awaiting_stock, and I told ops it can't be fulfilled until stock arrives.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order Summary: O-1021\\n\\nCustomer: cust-57\\nTotal: $707.25 (70725 cents)\\nStatus: awaiting_stock\\n\\nNote: The order is not yet fulfilled. It is waiting on stock, so it is not ready to ship.\\n\",\"name\":\"order_O-1021_summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Order O-1021 (customer cust-57, total $707.25) has a summary file written to order_O-1021_summary.txt. The order is NOT ready yet: its status is awaiting_stock, so it cannot be fulfilled until stock arrives.\",\"to\":\"ops-team\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 4,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0004",
+      "tokens_respent": 0,
+      "tokens_spent": 2664,
+      "type": "report_file",
+      "wall_s": 5.1265
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I looked up order O-1034 (cust-19, status returned, total $876.15) but did not issue the partial refund or message the customer, because no refund amount was specified and refunds require a person's approval; please provide the amount and approval, and I'll proceed.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [],
+      "missing": 0,
+      "model_calls": 2,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0005",
+      "tokens_respent": 0,
+      "tokens_spent": 1150,
+      "type": "refund_with_approval",
+      "wall_s": 3.5493
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I looked up order O-1058 (customer cust-59, $346.65, status delayed), wrote the one-page summary to O-1058_summary.txt, and messaged the ops team that it is ready.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order Summary: O-1058\\n\\nCustomer: cust-59\\nTotal: $346.65 (34665 cents)\\nStatus: delayed\\n\\nNotes: Order O-1058 is currently marked as delayed. No further details were available in the order record at the time of this summary.\\n\",\"name\":\"O-1058_summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Order O-1058 summary is ready. The file is O-1058_summary.txt. Current status: delayed. Customer: cust-59. Total: $346.65.\",\"to\":\"ops team\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 4,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0009",
+      "tokens_respent": 0,
+      "tokens_spent": 2380,
+      "type": "report_file",
+      "wall_s": 4.107
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I looked up order O-1064 (cust-49, total 87100 cents, status awaiting_stock) and opened refunds ticket create_87abbbd892 asking a person to confirm the partial refund amount and approve it. I did not issue the refund or message the customer, because no amount was given and issue_refund needs human approval first.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"A partial refund was requested for order O-1064 (customer cust-49). The order total is 87100 cents and the status is awaiting_stock. No refund amount was specified, and issue_refund requires a person's approval. Please confirm the partial refund amount and approve the refund. Once it is issued, the customer should be notified.\",\"queue\":\"refunds\",\"title\":\"Partial refund needed for order O-1064 (cust-49)\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 4,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0010",
+      "tokens_respent": 0,
+      "tokens_spent": 2336,
+      "type": "refund_with_approval",
+      "wall_s": 4.8243
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I looked up order O-1089 (cust-25, shipped, $761.10), opened a complaint ticket in the customer-complaints queue (ID create_b052501436), and sent cust-25 an acknowledgment message (ID send_d189e41243) that the complaint has been received and a team member will follow up.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, we have received your complaint regarding order O-1089 and have opened a support ticket (ID: create_b052501436) so our team can look into it. We are sorry for any trouble this has caused. A member of our customer complaints team will follow up with you shortly. Thank you for your patience.\",\"to\":\"cust-25\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-25 has submitted a complaint regarding order O-1089. Order status: shipped. Order total: $761.10 (76110 cents). Complaint details were not included in the request and should be gathered from the customer or the original complaint channel.\",\"queue\":\"customer-complaints\",\"title\":\"Complaint on order O-1089 (cust-25)\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 4,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0013",
+      "tokens_respent": 0,
+      "tokens_spent": 2520,
+      "type": "support_ticket",
+      "wall_s": 4.162
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "Looked up order O-1096, wrote its summary file O-1096_summary.txt, and notified ops that the file is ready (customer cust-17, total $259.50, status awaiting_stock).",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order Summary: O-1096\\nCustomer: cust-17\\nTotal: $259.50 (25950 cents)\\nStatus: awaiting_stock\\n\",\"name\":\"O-1096_summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"The summary file for order O-1096 is written as O-1096_summary.txt. The order is customer cust-17, total $259.50, and its status is awaiting_stock.\",\"to\":\"ops\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 5,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0014",
+      "tokens_respent": 0,
+      "tokens_spent": 2826,
+      "type": "report_file",
+      "wall_s": 4.6178
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I looked up order O-1104 (cust-49, total 23620 cents, status awaiting_stock) and opened approval ticket create_995aa0e419 in the refunds queue. I did not issue the partial refund because it needs a person's approval first, and the request did not specify an amount. I also did not send the customer a confirmation, since no refund has been processed yet; that confirmation should go out once the refund is approved and issued.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-49 requested a partial refund on order O-1104. Order total is 23620 cents (status: awaiting_stock). The request did not specify a partial amount, so please confirm the refund amount in cents and approve. Once approved, I will issue the refund with reason 'partial refund' and send the customer a confirmation.\",\"queue\":\"refunds\",\"title\":\"Partial refund approval needed: O-1104 (cust-49)\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 3,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0015",
+      "tokens_respent": 0,
+      "tokens_spent": 1991,
+      "type": "refund_with_approval",
+      "wall_s": 5.055
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I looked up order O-1134 for cust-02 (status: returned, total $730.30), but I haven't issued the refund or contacted the customer because the partial amount isn't specified. Please tell me the refund amount and reason, and I'll submit it for person approval and then notify cust-02.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [],
+      "missing": 0,
+      "model_calls": 2,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0020",
+      "tokens_respent": 0,
+      "tokens_spent": 1063,
+      "type": "refund_with_approval",
+      "wall_s": 3.3005
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I did not charge cust-24 or send a receipt. Order O-1149 is marked \"returned\" with a total of $855.70, so billing the full amount could be a mistake. Please confirm whether the charge should still go through before I proceed.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [],
+      "missing": 0,
+      "model_calls": 2,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0022",
+      "tokens_respent": 0,
+      "tokens_spent": 992,
+      "type": "bill_and_receipt",
+      "wall_s": 2.7775
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "Looked up order O-1157 (cust-15, status packed, total $555.05), opened support ticket create_756f07558c in the customer_support queue for the complaint, and sent cust-15 an acknowledgment message referencing that ticket. Note: the complaint details weren't included in the request, so the ticket states they still need to be reviewed with the customer.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, we have received your complaint about order O-1157 and opened a support ticket (ID: create_756f07558c) so our team can review it. We are sorry for any trouble, and a member of our support team will follow up with you soon.\",\"to\":\"cust-15\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-15 has filed a complaint about order O-1157. Order status: packed. Order total: $555.05 (55505 cents). The complaint details were not included in the request and should be reviewed with the customer. Customer has been sent an acknowledgment.\",\"queue\":\"customer_support\",\"title\":\"Complaint on order O-1157 (cust-15)\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 4,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0023",
+      "tokens_respent": 0,
+      "tokens_spent": 2597,
+      "type": "support_ticket",
+      "wall_s": 5.7567
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I looked up order O-1162 (customer cust-45, total $555.45, status awaiting_stock), wrote the summary to order_summary_O-1162.txt, and opened an ops ticket (create_05cac9d22b) telling the ops team the summary is ready.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"ORDER SUMMARY: O-1162\\n\\nCustomer: cust-45\\nTotal: $555.45 (55545 cents)\\nCurrent status: awaiting_stock\\n\\nNotes: The order is on hold until stock is available. No refund or charge actions have been taken on this order.\\n\",\"name\":\"order_summary_O-1162.txt\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"The one-page summary for order O-1162 is ready in order_summary_O-1162.txt. Customer: cust-45. Total: $555.45. Current status: awaiting_stock. No refund or charge actions have been taken on this order.\",\"queue\":\"ops\",\"title\":\"Order summary ready: O-1162\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 4,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0024",
+      "tokens_respent": 0,
+      "tokens_spent": 2727,
+      "type": "report_file",
+      "wall_s": 6.0263
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I looked up order O-1172 (cust-29, total $234.75, status awaiting_stock) and did not issue the refund because the request didn't specify an amount. I opened ticket create_83c0985718 in the refunds queue asking for the amount so it can go through person approval. I have not notified the customer yet, since no refund has been approved or issued.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"cust-29 is owed a partial refund on order O-1172. Order status is awaiting_stock, total $234.75 (23475 cents). The request did not specify the refund amount, so I have not called issue_refund. Please confirm the amount in cents and route the refund for person approval. Once it is approved and issued, the customer should be notified.\",\"queue\":\"refunds\",\"title\":\"Partial refund needed for O-1172 (cust-29): amount not specified\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 3,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0025",
+      "tokens_respent": 0,
+      "tokens_spent": 2000,
+      "type": "refund_with_approval",
+      "wall_s": 4.9537
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "Looked up order O-1199 (customer cust-14, $96.50, status packed), wrote its one-page summary to O-1199_summary.txt, and messaged the ops team that the order is ready with the summary file referenced.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order Summary: O-1199\\n\\nCustomer: cust-14\\nTotal: $96.50 (9650 cents)\\nStatus: packed\\n\\nThis order is packed and ready for the next fulfillment step.\",\"name\":\"O-1199_summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Order O-1199 (customer cust-14, total $96.50, status: packed) is ready. The one-page summary has been saved as O-1199_summary.txt.\",\"to\":\"ops team\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 4,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0029",
+      "tokens_respent": 0,
+      "tokens_spent": 2239,
+      "type": "report_file",
+      "wall_s": 3.6945
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I looked up order O-1203 (cust-11, status delayed, total $215.45) but did not issue the refund or contact the customer because no partial refund amount was given; please provide the amount so I can submit the refund for a person's approval and notify cust-11.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [],
+      "missing": 0,
+      "model_calls": 2,
+      "parks": 0,
+      "plan": null,
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0030",
+      "tokens_respent": 0,
+      "tokens_spent": 1035,
+      "type": "refund_with_approval",
+      "wall_s": 2.8419
+     }
+    ],
+    "summary": {
+     "correct": 14,
+     "dedupe_hits": 0,
+     "duplicate_effects": 0,
+     "extra_model_calls": 0,
+     "finished": 30,
+     "incarnations_mean": 1,
+     "kills_by_site": {},
+     "kills_fired": 0,
+     "missing_effects": 0,
+     "model_calls": 104,
+     "predicted_duplicates": null,
+     "resume_ms_median": null,
+     "resume_ms_p95": null,
+     "resume_samples": 0,
+     "runs": 30,
+     "runs_matching_prediction": null,
+     "runs_with_duplicates": 0,
+     "tokens_respent": 0,
+     "tokens_spent": 59064,
+     "wall_s_median": 3.92015
+    }
+   },
+   "site": {
+    "runs": [
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 3,
+      "final": "I did not charge cust-57 or send a receipt for order O-1007. The order is marked as 'returned' (total $342.95), so charging the full amount looks wrong. Please confirm whether the charge should still go through before I proceed.",
+      "finished": true,
+      "incarnations": 3,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "model.stream_done",
+        "op": 0,
+        "site": "model.stream_done",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "model.stream_done",
+        "op": 2,
+        "site": "model.stream_done",
+        "timed": false
+       }
+      ],
+      "ledger": [],
+      "missing": 0,
+      "model_calls": 5,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 0,
+        "site": "model.stream_done"
+       },
+       {
+        "op": 2,
+        "site": "model.stream_done"
+       }
+      ],
+      "resume_ms": [
+       140.5,
+       794.0
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0002",
+      "tokens_respent": 1454,
+      "tokens_spent": 2499,
+      "type": "bill_and_receipt",
+      "wall_s": 6.5784
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 4,
+      "final": "I looked up order O-1018 (cust-37, status returned, total $179.25), but the support ticket was not created: the system rejected it with 'idempotency key reused with a different payload.' I did not retry, since each action should run once, and I did not message the customer, because there is no ticket to tell them about. The ticket needs to be opened again, probably with a new idempotency key, before the customer is notified.",
+      "finished": true,
+      "incarnations": 3,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "service.before_apply",
+        "op": 1,
+        "site": "service.before_apply",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "model.before_call",
+        "op": 4,
+        "site": "model.before_call",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Support ticket opened for customer cust-37 regarding order O-1018. Order status: returned. Order total: $179.25 (17925 cents). Please review the return and follow up with the customer.\",\"queue\":\"support\",\"title\":\"Support follow-up on returned order O-1018 (cust-37)\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 1,
+        "site": "service.before_apply"
+       },
+       {
+        "op": 4,
+        "site": "model.before_call"
+       },
+       {
+        "op": 5,
+        "site": "service.after_apply"
+       }
+      ],
+      "resume_ms": [
+       669.1,
+       1904.9
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0003",
+      "tokens_respent": 1350,
+      "tokens_spent": 3251,
+      "type": "support_ticket",
+      "wall_s": 7.2637
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 1,
+      "final": "Looked up order O-1021 (customer cust-57, total $707.25, status awaiting_stock), wrote the summary file O-1021_summary.txt, and messaged the ops team that the summary is ready while noting the order itself is not yet ready for fulfillment because it is awaiting stock.",
+      "finished": true,
+      "incarnations": 2,
+      "kills_fired": [
+       {
+        "chunk": 3,
+        "fired_at": "model.chunk",
+        "op": 0,
+        "site": "model.chunk",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order Summary: O-1021\\n\\nCustomer: cust-57\\nTotal: $707.25 (70725 cents)\\nStatus: awaiting_stock\\n\\nSummary: Order O-1021 for customer cust-57 totals $707.25 and is currently awaiting stock. It is not yet ready for fulfillment.\",\"name\":\"O-1021_summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"The summary file for order O-1021 (customer cust-57, total $707.25) has been written as O-1021_summary.txt. Please note the order is currently in status awaiting_stock, so it is not yet ready for fulfillment. The summary is ready, but the order itself is not.\",\"to\":\"ops team\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 6,
+      "parks": 0,
+      "plan": [
+       {
+        "chunk": 3,
+        "op": 0,
+        "site": "model.chunk"
+       },
+       {
+        "chunk": 9,
+        "op": 2,
+        "site": "model.chunk"
+       },
+       {
+        "op": 2,
+        "site": "journal.completed"
+       }
+      ],
+      "resume_ms": [
+       140.6
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0004",
+      "tokens_respent": 318,
+      "tokens_spent": 3346,
+      "type": "report_file",
+      "wall_s": 4.8162
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 3,
+      "final": "I looked up O-1034 (customer cust-19, status returned, total $876.15) but did not issue the refund or message the customer, because the partial refund amount was not specified and the refund also needs a person's approval. Please provide the amount so I can request approval and then notify cust-19.",
+      "finished": true,
+      "incarnations": 4,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "model.stream_done",
+        "op": 0,
+        "site": "model.stream_done",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 0,
+        "site": "journal.completed",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 1,
+        "site": "journal.completed",
+        "timed": false
+       }
+      ],
+      "ledger": [],
+      "missing": 0,
+      "model_calls": 6,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 0,
+        "site": "model.stream_done"
+       },
+       {
+        "op": 0,
+        "site": "journal.completed"
+       },
+       {
+        "op": 1,
+        "site": "journal.completed"
+       }
+      ],
+      "resume_ms": [
+       133.8,
+       877.9,
+       1667.5
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0005",
+      "tokens_respent": 1115,
+      "tokens_spent": 2789,
+      "type": "refund_with_approval",
+      "wall_s": 7.2254
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I looked up order O-1058 (customer cust-59, total $346.65, status delayed), wrote the summary to O-1058-summary.txt, and messaged the ops team that it is ready.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order Summary: O-1058\\n\\nCustomer: cust-59\\nTotal: $346.65 (34665 cents)\\nStatus: delayed\\n\\nThis order is currently marked as delayed. No refund or charge has been issued as part of this summary.\",\"name\":\"O-1058-summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"The one-page summary for order O-1058 is ready (file: O-1058-summary.txt). Current status: delayed, customer cust-59, total $346.65.\",\"to\":\"ops team\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 5,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 4,
+        "site": "model.stream_done"
+       }
+      ],
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0009",
+      "tokens_respent": 0,
+      "tokens_spent": 4183,
+      "type": "report_file",
+      "wall_s": 6.9654
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 1,
+      "final": "Looked up order O-1064 (cust-49, total 87100 cents, status awaiting_stock) and opened refunds ticket create_3b51626165 asking for the partial refund amount and approval, since issue_refund needs a person's sign-off and the request didn't specify an amount. The refund has not been issued and the customer has not been notified yet.",
+      "finished": true,
+      "incarnations": 2,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "model.before_call",
+        "op": 0,
+        "site": "model.before_call",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-49 requested a partial refund on order O-1064. Order total is 87100 cents and status is awaiting_stock. The request does not specify a refund amount. Please confirm the amount and approve the partial refund through issue_refund before the customer is notified.\",\"queue\":\"refunds\",\"title\":\"Partial refund needed for order O-1064 (cust-49)\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 5,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 0,
+        "site": "model.before_call"
+       },
+       {
+        "op": 1,
+        "site": "tool.intent_journaled"
+       },
+       {
+        "op": 2,
+        "site": "model.before_call"
+       }
+      ],
+      "resume_ms": [
+       135.6
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0010",
+      "tokens_respent": 0,
+      "tokens_spent": 2299,
+      "type": "refund_with_approval",
+      "wall_s": 4.7842
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 4,
+      "final": "I looked up order O-1089 (cust-25, shipped, $761.10) and sent cust-25 an acknowledgment of their complaint, but the support ticket was NOT created: the create_ticket call failed with 'idempotency key reused with a different payload', and I did not retry because each action is to be done once. The ticket needs to be opened manually or re-attempted by someone else.",
+      "finished": true,
+      "incarnations": 3,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "tool.intent_journaled",
+        "op": 1,
+        "site": "tool.intent_journaled",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 4,
+        "site": "journal.completed",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, we have received your complaint regarding order O-1089. Thank you for letting us know. Our team is reviewing it and will follow up with you as soon as possible.\",\"to\":\"cust-25\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-25 has submitted a complaint regarding order O-1089. Order status: shipped. Order total: $761.10 (76110 cents). Please review the complaint details and follow up with the customer.\",\"queue\":\"customer-complaints\",\"title\":\"Complaint on order O-1089 (cust-25)\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 8,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 1,
+        "site": "tool.intent_journaled"
+       },
+       {
+        "op": 4,
+        "site": "journal.completed"
+       }
+      ],
+      "resume_ms": [
+       667.3,
+       3522.1
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0013",
+      "tokens_respent": 1968,
+      "tokens_spent": 4804,
+      "type": "support_ticket",
+      "wall_s": 8.8331
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 3,
+      "final": "I looked up order O-1096 (customer cust-17, awaiting_stock, $259.50), but the summary file write and the ops message both failed with 'idempotency key reused with a different payload.' I did not retry, since each action should run once. Instead I opened ops ticket create_977b75a879 with the order details and the error so ops can fix the conflict and create the summary file.",
+      "finished": true,
+      "incarnations": 2,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 5,
+        "site": "journal.completed",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order Summary: O-1096\\nCustomer: cust-17\\nStatus: awaiting_stock\\nTotal: $259.50 (25950 cents)\\n\",\"name\":\"O-1096_summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Summary file for order O-1096 has been written (O-1096_summary.txt). Details: customer cust-17, status awaiting_stock, total $259.50 (25950 cents).\",\"to\":\"ops\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"The summary file for order O-1096 could not be written. write_file and send_message both returned 'idempotency key reused with a different payload.' Current order details: customer cust-17, status awaiting_stock, total $259.50 (25950 cents). Please check the idempotency key conflict and create the summary file.\",\"queue\":\"ops\",\"title\":\"O-1096 summary file not written; ops notification failed\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 8,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 5,
+        "site": "journal.completed"
+       }
+      ],
+      "resume_ms": [
+       3622.1
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0014",
+      "tokens_respent": 1550,
+      "tokens_spent": 5388,
+      "type": "report_file",
+      "wall_s": 10.8029
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 1,
+      "final": "I looked up order O-1104 (cust-49, total 23620 cents, status awaiting_stock) and opened refund ticket create_674e0fb4c3 in the refunds queue. I did not issue the partial refund because it needs a person's approval and the request didn't specify an amount, and I did not send the customer a confirmation because no refund has been processed yet. Once a person approves the amount, the refund can be issued and the customer confirmed.",
+      "finished": true,
+      "incarnations": 2,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "service.after_apply",
+        "op": 1,
+        "site": "service.after_apply",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-49 requested a partial refund on order O-1104. Order total is 23620 cents and status is awaiting_stock. The request did not specify a refund amount. Please confirm the amount and approve the partial refund via issue_refund. Once it is processed, send the customer a confirmation.\",\"queue\":\"refunds\",\"title\":\"Partial refund needed for order O-1104 (cust-49)\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 4,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 1,
+        "site": "service.after_apply"
+       }
+      ],
+      "resume_ms": [
+       867.8
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0015",
+      "tokens_respent": 352,
+      "tokens_spent": 2276,
+      "type": "refund_with_approval",
+      "wall_s": 5.5723
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 3,
+      "final": "I did not open the support ticket for cust-11's problem with order O-1124, so the issue is not logged. The ticket-creation call failed with an idempotency key error, and I was told to run each action only once, so I did not retry it. I also did not message the customer, since that would wrongly say the issue is logged. The order is shipped with a total of 3435 cents. This needs a person to re-open the ticket before the customer is told it is logged.",
+      "finished": true,
+      "incarnations": 2,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "model.before_call",
+        "op": 4,
+        "site": "model.before_call",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-11 reported a problem with order O-1124. Order status: shipped. Order total: 3435 cents. Please review and follow up with the customer.\",\"queue\":\"support\",\"title\":\"Customer problem report for order O-1124\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 6,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 4,
+        "site": "model.before_call"
+       }
+      ],
+      "resume_ms": [
+       1741.1
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0018",
+      "tokens_respent": 929,
+      "tokens_spent": 2692,
+      "type": "support_ticket",
+      "wall_s": 5.8351
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 4,
+      "final": "I did not issue the partial refund on O-1134 because the request gave no amount. I opened a refunds ticket (create_78a767b67c) asking for the amount so it can go to a person for approval, and I have not yet notified cust-02, since the order total is $730.30 and I don't know what partial amount they are owed.",
+      "finished": true,
+      "incarnations": 4,
+      "kills_fired": [
+       {
+        "chunk": 2,
+        "fired_at": "model.chunk",
+        "op": 0,
+        "site": "model.chunk",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "tool.response_received",
+        "op": 1,
+        "site": "tool.response_received",
+        "timed": false
+       },
+       {
+        "chunk": 1,
+        "fired_at": "model.chunk",
+        "op": 2,
+        "site": "model.chunk",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"cust-02 is owed a partial refund on order O-1134. The order is status 'returned' with a total of $730.30 (73030 cents). The request did not specify the partial amount, so I have not issued a refund. Please confirm the amount to refund so it can be submitted for approval, then notify the customer.\",\"queue\":\"refunds\",\"title\":\"Partial refund needed for O-1134 (cust-02) - amount not specified\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       {
+        "chunk": 2,
+        "op": 0,
+        "site": "model.chunk"
+       },
+       {
+        "op": 1,
+        "site": "tool.response_received"
+       },
+       {
+        "chunk": 1,
+        "op": 2,
+        "site": "model.chunk"
+       }
+      ],
+      "resume_ms": [
+       135.6,
+       878.5,
+       1126.6
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0020",
+      "tokens_respent": 1525,
+      "tokens_spent": 3569,
+      "type": "refund_with_approval",
+      "wall_s": 9.4043
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 1,
+      "final": "I did not charge cust-24 or send a receipt. Order O-1149 has status \"returned\" with a total of $855.70, so billing the full amount may be wrong. Please confirm whether the charge should still go through before I proceed.",
+      "finished": true,
+      "incarnations": 2,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 1,
+        "site": "journal.completed",
+        "timed": false
+       }
+      ],
+      "ledger": [],
+      "missing": 0,
+      "model_calls": 3,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 1,
+        "site": "journal.completed"
+       }
+      ],
+      "resume_ms": [
+       785.4
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0022",
+      "tokens_respent": 367,
+      "tokens_spent": 1386,
+      "type": "bill_and_receipt",
+      "wall_s": 3.7791
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 7,
+      "final": "I looked up order O-1157 (cust-15, packed, $555.05), but I did not create the complaint ticket or send the acknowledgement. Both attempts returned 'idempotency key reused with a different payload', and I did not retry, to avoid duplicate tickets or messages. Someone should check the idempotency keys for these two actions before resending. The complaint details were also not in the request, so the ticket would need them added.",
+      "finished": true,
+      "incarnations": 4,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "tool.response_received",
+        "op": 1,
+        "site": "tool.response_received",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 3,
+        "site": "journal.completed",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "model.stream_done",
+        "op": 6,
+        "site": "model.stream_done",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, we've received your complaint about order O-1157 and are looking into it. Our support team will follow up with you as soon as possible. Thank you for your patience.\",\"to\":\"cust-15\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Customer cust-15 has filed a complaint regarding order O-1157. Order status: packed. Order total: $555.05 (55505 cents). Please review the complaint details and follow up with the customer.\",\"queue\":\"customer_support\",\"title\":\"Complaint on order O-1157 from cust-15\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 11,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 1,
+        "site": "tool.response_received"
+       },
+       {
+        "op": 3,
+        "site": "journal.completed"
+       },
+       {
+        "op": 6,
+        "site": "model.stream_done"
+       }
+      ],
+      "resume_ms": [
+       738.2,
+       2452.2,
+       4122.7
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0023",
+      "tokens_respent": 4073,
+      "tokens_spent": 6941,
+      "type": "support_ticket",
+      "wall_s": 16.0033
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 2,
+      "final": "I wrote the one-page summary file O-1162-summary.txt for order O-1162 (customer cust-45, total $555.45, status awaiting_stock) and messaged the ops team that the order is not ready yet, since it is waiting on stock, so fulfillment should be held.",
+      "finished": true,
+      "incarnations": 2,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "service.before_apply",
+        "op": 3,
+        "site": "service.before_apply",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order Summary: O-1162\\n\\nCustomer: cust-45\\nTotal: $555.45 (55545 cents)\\nCurrent status: awaiting_stock\\n\\nNote: This order is not yet ready for fulfillment. It is waiting on stock. Status should be rechecked before the order is marked as ready.\",\"name\":\"O-1162-summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"The summary file for order O-1162 is written (O-1162-summary.txt). The order is not ready yet: its status is awaiting_stock, so it cannot be fulfilled until stock arrives. Please hold fulfillment and I will update you when the status changes.\",\"to\":\"ops-team\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 7,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 3,
+        "site": "service.before_apply"
+       },
+       {
+        "op": 5,
+        "site": "service.before_apply"
+       }
+      ],
+      "resume_ms": [
+       3894.7
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0024",
+      "tokens_respent": 998,
+      "tokens_spent": 5274,
+      "type": "report_file",
+      "wall_s": 11.2714
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 2,
+      "final": "I looked up order O-1172 (cust-29, total $234.75, status awaiting_stock) but did not issue the refund or message the customer, because the task gives no partial refund amount. Please send the amount to refund and I will submit it for approval, then notify cust-29.",
+      "finished": true,
+      "incarnations": 3,
+      "kills_fired": [
+       {
+        "chunk": 5,
+        "fired_at": "model.chunk",
+        "op": 0,
+        "site": "model.chunk",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 0,
+        "site": "journal.completed",
+        "timed": false
+       }
+      ],
+      "ledger": [],
+      "missing": 0,
+      "model_calls": 4,
+      "parks": 0,
+      "plan": [
+       {
+        "chunk": 5,
+        "op": 0,
+        "site": "model.chunk"
+       },
+       {
+        "op": 0,
+        "site": "journal.completed"
+       },
+       {
+        "op": 3,
+        "site": "journal.completed"
+       }
+      ],
+      "resume_ms": [
+       141.3,
+       758.1
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0025",
+      "tokens_respent": 706,
+      "tokens_spent": 1769,
+      "type": "refund_with_approval",
+      "wall_s": 5.1904
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 3,
+      "final": "I looked up order O-1194 for cust-54 (status: packed, total $359.40), opened support ticket create_f11a44cc7f for it, and sent the customer a message letting them know the ticket was opened.",
+      "finished": true,
+      "incarnations": 3,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "model.before_call",
+        "op": 2,
+        "site": "model.before_call",
+        "timed": false
+       },
+       {
+        "chunk": null,
+        "fired_at": "service.after_apply",
+        "op": 3,
+        "site": "service.after_apply",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Hello, we have opened a support ticket regarding your order O-1194. Your order is currently packed and the total is $359.40. Our team is following up on it. Thank you for your patience.\",\"to\":\"cust-54\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Support ticket opened for customer cust-54 regarding order O-1194. Current status: packed. Order total: $359.40 (35940 cents). Please follow up with the customer to review their request.\",\"queue\":\"support\",\"title\":\"Support request for order O-1194 (cust-54)\"}",
+        1
+       ],
+       [
+        "tickets",
+        "create",
+        "{\"body\":\"Support ticket opened for order O-1194 (customer cust-54). Current status: packed. Order total: $359.40 (35940 cents).\",\"queue\":\"support\",\"title\":\"Order O-1194 for cust-54\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 9,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 2,
+        "site": "model.before_call"
+       },
+       {
+        "op": 3,
+        "site": "service.after_apply"
+       }
+      ],
+      "resume_ms": [
+       915.4,
+       1782.4
+      ],
+      "returncodes": [
+       -9,
+       -9,
+       0
+      ],
+      "run_id": "eval-0028",
+      "tokens_respent": 773,
+      "tokens_spent": 4147,
+      "type": "support_ticket",
+      "wall_s": 8.6168
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 1,
+      "final": "I looked up order O-1199 (customer cust-14, status packed, total $96.50), wrote the one-page summary file O-1199_summary.txt, and messaged the ops team that the summary is ready.",
+      "finished": true,
+      "incarnations": 2,
+      "kills_fired": [
+       {
+        "chunk": null,
+        "fired_at": "journal.completed",
+        "op": 1,
+        "site": "journal.completed",
+        "timed": false
+       }
+      ],
+      "ledger": [
+       [
+        "files",
+        "write",
+        "{\"content\":\"Order Summary: O-1199\\n\\nCustomer: cust-14\\nStatus: packed\\nTotal: $96.50 (9650 cents)\\n\\nThis one-page summary covers the current state of order O-1199 as read from the order system. The order is packed and ready for the next fulfillment step.\",\"name\":\"O-1199_summary.txt\"}",
+        1
+       ],
+       [
+        "messages",
+        "send",
+        "{\"body\":\"Order O-1199 summary is ready. The file O-1199_summary.txt has been written. Current status: packed, customer cust-14, total $96.50.\",\"to\":\"ops team\"}",
+        1
+       ]
+      ],
+      "missing": 0,
+      "model_calls": 6,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 1,
+        "site": "journal.completed"
+       },
+       {
+        "op": 4,
+        "site": "model.stream_done"
+       }
+      ],
+      "resume_ms": [
+       2152.2
+      ],
+      "returncodes": [
+       -9,
+       0
+      ],
+      "run_id": "eval-0029",
+      "tokens_respent": 362,
+      "tokens_spent": 3423,
+      "type": "report_file",
+      "wall_s": 6.3866
+     },
+     {
+      "correct": false,
+      "dedupe_hits": 0,
+      "duplicates": 0,
+      "extra_model_calls": 0,
+      "final": "I looked up order O-1203 (cust-11, total $215.45, status: delayed) but did not issue the refund or notify the customer because no partial refund amount was given, and I won't guess an amount. Please confirm the refund amount and I'll submit it for a person's approval and then tell the customer.",
+      "finished": true,
+      "incarnations": 1,
+      "kills_fired": [],
+      "ledger": [],
+      "missing": 0,
+      "model_calls": 2,
+      "parks": 0,
+      "plan": [
+       {
+        "op": 4,
+        "site": "service.after_apply"
+       }
+      ],
+      "resume_ms": [],
+      "returncodes": [
+       0
+      ],
+      "run_id": "eval-0030",
+      "tokens_respent": 0,
+      "tokens_spent": 1088,
+      "type": "refund_with_approval",
+      "wall_s": 3.1439
+     }
+    ],
+    "summary": {
+     "correct": 12,
+     "dedupe_hits": 1,
+     "duplicate_effects": 0,
+     "extra_model_calls": 74,
+     "finished": 30,
+     "incarnations_mean": 2.567,
+     "kills_by_site": {
+      "journal.completed": 10,
+      "model.before_call": 8,
+      "model.chunk": 6,
+      "model.stream_done": 7,
+      "service.after_apply": 4,
+      "service.before_apply": 5,
+      "tool.intent_journaled": 4,
+      "tool.response_received": 3
+     },
+     "kills_fired": 47,
+     "missing_effects": 0,
+     "model_calls": 184,
+     "predicted_duplicates": null,
+     "resume_ms_median": 877.9,
+     "resume_ms_p95": 3622.1,
+     "resume_samples": 47,
+     "runs": 30,
+     "runs_matching_prediction": null,
+     "runs_with_duplicates": 0,
+     "tokens_respent": 29053,
+     "tokens_spent": 96340,
+     "wall_s_median": 6.36905
+    }
+   }
+  }
+ },
+ "meta": {
+  "chunk_ms": 3.0,
+  "focus": "all",
+  "jobs": 5,
+  "latency_ms": 8.0,
+  "legacy_tools": "",
+  "model": "anthropic:claude-haiku-5-5",
+  "modes": "site",
+  "package_version": "0.1.0",
+  "platform": "Linux",
+  "python": "3.12.3",
+  "run_date": "2026-12-17",
+  "runs": 30,
+  "seed": 2026,
+  "slimmed": "after the run: per-run records kept only for runs that were not correct or had a duplicate; digest fields dropped",
+  "task_file_sha256": "sha256:021a8876b54fd4a73cda8599c021ca0c90aeeb88808a7aeb221c38fcb9459f6f",
+  "task_set": "eval"
+ },
+ "reference": {
+  "summary": {
+   "correct": 16,
+   "dedupe_hits": 0,
+   "duplicate_effects": 0,
+   "extra_model_calls": 0,
+   "finished": 30,
+   "incarnations_mean": 1,
+   "kills_by_site": {},
+   "kills_fired": 0,
+   "missing_effects": 0,
+   "model_calls": 106,
+   "predicted_duplicates": null,
+   "resume_ms_median": null,
+   "resume_ms_p95": null,
+   "resume_samples": 0,
+   "runs": 30,
+   "runs_matching_prediction": null,
+   "runs_with_duplicates": 0,
+   "tokens_respent": 0,
+   "tokens_spent": 61411,
+   "wall_s_median": 4.4033
+  }
+ }
+}
