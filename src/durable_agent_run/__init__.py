@@ -5,4 +5,4 @@ Implementation 1 is `durable_agent_run.journal`; implementation 2 is
 harness that kills real worker processes is `durable_agent_run.harness`.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"

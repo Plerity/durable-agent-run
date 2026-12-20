@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "durable-agent-run"
-version = "0.1.0"
+version = "0.1.1"
 description = "Agent runs that survive a crash with every side effect applied once: a SQLite journal and a Temporal version of one agent, and a chaos harness that SIGKILLs real worker processes."
 readme = "README.md"
 license = "Apache-2.0"

@@ -16,10 +16,10 @@ def test_the_task_digest_in_every_final_results_file_is_the_sha256_of_the_task_f
 
 
 def test_the_source_digest_in_the_final_results_is_checkable_from_the_as_run_files():
-    """The results were made before four files changed; their as-run versions are kept in results/as_run_source/."""
+    """The results were made before five files changed; their as-run versions are kept in results/as_run_source/."""
     src = ROOT / "src" / "durable_agent_run"
     kept = {p.name: p.read_bytes() for p in (ROOT / "results" / "as_run_source").glob("*.py")}
-    assert sorted(kept) == ["demo.py", "journal.py", "naive.py", "world.py"]
+    assert sorted(kept) == ["__init__.py", "demo.py", "journal.py", "naive.py", "world.py"]
     h = hashlib.sha256()
     for path in sorted(src.glob("*.py")):
         h.update(path.name.encode() + b"\0" + kept.get(path.name, path.read_bytes()))

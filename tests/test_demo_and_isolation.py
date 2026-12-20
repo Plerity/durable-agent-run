@@ -28,9 +28,11 @@ def test_demo_without_replay_refuses(capsys):
 
 def test_the_library_imports_nothing_outside_the_standard_library():
     code = (
+        # only what importing the library adds: an interpreter's own start-up hooks (Debian's sitecustomize) are not ours
         "import json, sys\n"
+        "before = set(sys.modules)\n"
         "import durable_agent_run.journal, durable_agent_run.harness, durable_agent_run.worker, durable_agent_run.cli, durable_agent_run.demo\n"
-        "print(json.dumps(sorted({m.split('.')[0] for m in sys.modules})))\n"
+        "print(json.dumps(sorted({m.split('.')[0] for m in set(sys.modules) - before})))\n"
     )
     loaded = set(json.loads(subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True).stdout))
     assert "temporalio" not in loaded
