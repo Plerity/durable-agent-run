@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+README only: new opening lines at the top say what the repository is for, who would use it and its headline result, using only figures the README already gives. The code, the data, the results and the version string inside the package are unchanged.
+
 ## 0.1.1
 
 A test fix; the library, the harness, the data and every result are unchanged (the results files still record

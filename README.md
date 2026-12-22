@@ -1,5 +1,9 @@
 # durable-agent-run
 
+- **What it is for:** Testing whether an agent run resumes after a crash without repeating a side effect, such as sending the same email twice.
+- **Who would use it:** Engineers choosing how a tool-using agent should resume after a crash, between a journal and a workflow engine such as Temporal. The journal is a teaching implementation, and the results say nothing about Temporal in production.
+- **Headline result:** Killed at planned positions, a restart from the start with no idempotency keys repeated side effects in most runs. With services that honour idempotency keys, the SQLite journal and a Temporal workflow on a development server ended every replayed run in the correct final state. Against a message service that ignores keys, both the journal and the Temporal workflow sent duplicate messages, because the service cannot tell a repeat from a new request. These runs use recorded replies of a rule-based policy, not a language model. Smaller live runs with real models are reported in the tables below; in them the journal repeated no side effect, and the tasks it missed were the model's own choices.
+
 An agent run is a long chain of model calls and side effects. When the process dies in the middle, does the run
 resume, and does it send the email twice? This repository runs one small tool-using agent three ways (a plain retry, a
 SQLite journal, and a Temporal workflow), kills the worker process with SIGKILL at planned positions drawn at random, and counts the
